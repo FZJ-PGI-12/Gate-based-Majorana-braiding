@@ -1,0 +1,84 @@
+
+num = 0
+
+N_max = 120
+tau_max = 120.5
+s = 128
+
+
+import numpy as np
+import json
+from qiskit.quantum_info import Operator
+from joblib import Parallel, delayed
+
+import sys
+import os
+
+general_path = os.path.abspath(os.path.join(os.getcwd(), "../../../general"))
+sys.path.insert(0, general_path)
+import two_qubit as two_q
+
+
+
+N_values = list(range(1,(N_max+1)))
+tau_values = [x / s for x in range(1, int(s*(tau_max)+1))]
+
+
+
+def scan_gate_fidelity(N,tau):
+    circ = two_q.braiding_circuit(N=N,tau=tau)
+    circ.append(two_q.braid_gate().inverse(),[0,1])
+
+    op = Operator(circ)
+    lambda_minus = op.data[0,0]
+    lambda_plus = op.data[1,1]
+
+    samples = 10000
+    phis = np.linspace(0,2*np.pi,samples)
+    fidelities = np.zeros(samples)
+
+    for i in range(samples):
+        phi = phis[i]
+        fidelities[i] = np.abs( lambda_minus*np.sin(phi/2)**2 + lambda_plus*np.cos(phi/2)**2 )**2
+
+    return (phis,fidelities)
+
+
+
+fidelity_matrix = np.zeros((len(tau_values),len(N_values)))
+
+
+print("start")
+
+
+
+
+def compute_row(t_idx, tau_values, N_values):
+    tau = tau_values[t_idx]
+    row = np.zeros(len(N_values))
+    for n in range(len(N_values)):
+        N = N_values[n]
+        phis, fidelities = scan_gate_fidelity(N=N, tau=tau)
+        row[n] = np.min(fidelities)
+    print(f" > {t_idx+1} out of {len(tau_values)} - Done")
+    return t_idx, row
+
+# Parallel execution
+results = Parallel(n_jobs=-1)(
+    delayed(compute_row)(t, tau_values, N_values) for t in range(len(tau_values))
+)
+
+# Update matrix
+for t_idx, row in results:
+    fidelity_matrix[t_idx, :] = row
+
+
+data = {
+    'N_values': N_values,
+    'tau_values': tau_values,
+    'fidelity_matrix': fidelity_matrix.tolist()
+}
+with open(f'../data/fidelity_matrix_data{num}.json', 'w') as f:
+    json.dump(data, f)
+
+

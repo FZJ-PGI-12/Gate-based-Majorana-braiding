@@ -1,0 +1,30 @@
+text.usetex : True
+text.latex.preamble : \usepackage{bm}
+
+font.family : sans-serif
+font.size : 14
+
+axes.labelsize : 14
+axes.linewidth : 1.5
+
+xtick.major.size : 8
+ytick.major.size : 8
+
+xtick.minor.size : 4
+xtick.minor.visible : True
+
+ytick.minor.size : 4
+ytick.minor.visible : True
+
+xtick.top : True
+xtick.direction : in
+
+ytick.right : True
+ytick.direction : in
+
+xtick.major.width : 1.1
+ytick.major.width : 1.1
+xtick.minor.width : 1.1
+ytick.minor.width : 1.1
+
+legend.frameon : False

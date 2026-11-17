@@ -1,0 +1,7 @@
+qiskit_ibm_runtime
+qiskit==1.3.2
+qiskit_aer==0.16.1
+qiskit_experiments
+numpy
+matplotlib
+uncertainties

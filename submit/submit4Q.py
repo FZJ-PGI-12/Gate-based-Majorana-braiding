@@ -6,39 +6,37 @@ Created on Thu Oct 30 16:32:24 2025
 @author: live_ke
 """
 
-num_qubits = 4
-
-
 """
 ##################  Generate 3Q Circuits ######################################
 """
-
+import matplotlib.pyplot as plt
 import numpy as np
 from qiskit import QuantumCircuit
 from qiskit.quantum_info import Statevector
 
 import sys
 import os
+import four_qubit as four_q
 
 general_path = os.path.abspath(os.path.join(os.getcwd(), "../../../general"))
 sys.path.insert(0, general_path)
-import four_qubit as four_q
 
+# set this True if you want to run a fake experiment
+FakeRun = False
 
+# set this true if you want to simulate circuits
+SimulatedCircuits = True
+
+num_qubits = 4
 # four qubit minimum state scan
-
-
-
 n_samples = 8
 angles = np.arange(0,2*np.pi,2*np.pi/n_samples)
-
 
 #############################
 
 state = Statevector.from_label('0000')
 
 fidelities = np.zeros(n_samples)
-
 
 circs = []
 N, tau = (2,3)
@@ -87,13 +85,11 @@ def time_estimate(circ,backend,shots):
 
 
 settings = EMSettings()
-
-#settings.backend  = FakeFez() # service.least_busy(operational=True,simulator=False)
-
+if FakeRun:
+    settings.backend  = FakeFez() # service.least_busy(operational=True,simulator=False)
 
 service = QiskitRuntimeService()
 settings.backend = service.backend("ibm_fez") 
-
 
 settings.dd = True
 settings.twirl = True
@@ -179,7 +175,7 @@ def setUpCirc(logical_circ, settings):
     clbits = np.array([tcirc.cregs[0].index(m.clbits[0]) for m in measurements])
     argsort = np.argsort(clbits)
     qubits = qubits[argsort]
-    print("layout: "+str(qubits))
+    print("layout: " + str(qubits))
     
     em1 = em_transpile(settings,zne_level=1, initial_layout=qubits)
     em3 = em_transpile(settings,zne_level=3, initial_layout=qubits)
@@ -198,19 +194,19 @@ def setUpCirc(logical_circ, settings):
     for i,circ in enumerate(job_circs):
         circ.add_register(ClassicalRegister(num_qubits))
         circ.measure(qubits,[i for i in range(num_qubits)])
-        """
-        measurements = circ.get_instructions("measure")
-        qubits = np.array([circ.qregs[0].index(m.qubits[0]) for m in measurements])
-        clbits = np.array([circ.cregs[0].index(m.clbits[0]) for m in measurements])
-        argsort = np.argsort(clbits)
-        qubits = qubits[argsort]
-        clbits = clbits[argsort]
-        
-        if i==0:
-            qubits_old = qubits 
-        else:
-            assert all(qubits == qubits_old)
-        """
+        if FakeRun:
+            measurements = circ.get_instructions("measure")
+            qubits = np.array([circ.qregs[0].index(m.qubits[0]) for m in measurements])
+            clbits = np.array([circ.cregs[0].index(m.clbits[0]) for m in measurements])
+            argsort = np.argsort(clbits)
+            qubits = qubits[argsort]
+            clbits = clbits[argsort]
+
+            if i==0:
+                qubits_old = qubits
+            else:
+                assert all(qubits == qubits_old)
+
     
     inverses = [ ]
     from qiskit.transpiler.passes import GatesInBasis, Optimize1qGatesSimpleCommutation, Optimize1qGatesDecomposition
@@ -263,9 +259,7 @@ def setUpCirc(logical_circ, settings):
             #assert all(durations % min_  == 0)
     
     if settings.dd:
-        check_dd(job_circs,settings.backend)      
-    
-    
+        check_dd(job_circs,settings.backend)
     
     exp = CorrelatedReadoutError(qubits)
     
@@ -283,9 +277,7 @@ def setUpCirc(logical_circ, settings):
     job_circs += calib
     return job_circs
 
-
 sessionCircs = [setUpCirc(circ,settings) for circ in circs]
-
 
 """
 ##################  Processing the results ##########################################
@@ -376,50 +368,43 @@ def getVal(job_result, nq, num_shots, fake = False):
 """ 
 ###################################### If you want to simulate the circuits ###########################
 """
-'''
+if SimulatedCircuits:
+    from qiskit_aer import AerSimulator
+    import json
+    from qiskit_ibm_runtime import RuntimeEncoder, RuntimeDecoder
 
-from qiskit_aer import AerSimulator
-import json
-from qiskit_ibm_runtime import RuntimeEncoder, RuntimeDecoder
+    settings.backend  = FakeFez()
 
-settings.backend  = FakeFez()
+    sim = AerSimulator.from_backend(settings.backend)
+    num_shots = int(1.6e3)
+    jobs = [sim.run(circBundle, shots=num_shots) for circBundle in sessionCircs]
 
-sim = AerSimulator.from_backend(settings.backend)
-num_shots = int(1.6e3)
-jobs = [sim.run(circBundle, shots=num_shots) for circBundle in sessionCircs]
+    for n,job in enumerate(jobs):
+        with open(f"../data/fake_job_result{n}.json", "w") as f:
+            json.dump(job.result(), f, cls=RuntimeEncoder)
 
-for n,job in enumerate(jobs):
-    with open(f"../data/fake_job_result{n}.json", "w") as f:
-        json.dump(job.result(), f, cls=RuntimeEncoder)
-'''
+    vals = []
+    errs = []
+    for job in jobs:
+        [eddt1,eddt3,eddt5], [einvddt1,einvddt3,einvddt5], [popt,pcov], [zv,zu] = getVal(job.result(),num_qubits, num_shots, fake=True)
+        vals += [zv]
+        errs += [zu]
 
-'''
-vals = []
-errs = []
-for job in jobs:
-    [eddt1,eddt3,eddt5], [einvddt1,einvddt3,einvddt5], [popt,pcov], [zv,zu] = getVal(job.result(),num_qubits, num_shots, fake=True)
-    vals += [zv]
-    errs += [zu]
+    plt.scatter(angles/np.pi,fidelities, marker='o', color="green",label=r'Theory')
+    plt.errorbar(angles/np.pi,vals,yerr = errs,color="blue",marker="o", label = "Experiment")
+    plt.plot(np.arange(-10,10,0.01), np.ones(len(np.arange(-10,10,0.01))),linestyle="dashed",color="gray")
+    plt.xlim([-0.1,2])
+    #plt.ylim([0.99,1.05])
+    plt.legend()
+    plt.xlabel(r"$\phi$ [$\pi$]",fontsize=16)
+    plt.ylabel(r"$F_{V_0}^{min}(B,U)$",fontsize=16)
+    plt.title(r"3 Qubits, $N=3$, $\tau=2$, "+settings.backend.name+", i-ZNE",fontsize=16)
+    plt.savefig(f"../plots/simulation6.pdf", format='pdf', bbox_inches='tight')
 
-plt.scatter(angles/np.pi,fidelities, marker='o', color="green",label=r'Theory')
-plt.errorbar(angles/np.pi,vals,yerr = errs,color="blue",marker="o", label = "Experiment")
-plt.plot(np.arange(-10,10,0.01), np.ones(len(np.arange(-10,10,0.01))),linestyle="dashed",color="gray")
-plt.xlim([-0.1,2])
-#plt.ylim([0.99,1.05])
-plt.legend()
-plt.xlabel(r"$\phi$ [$\pi$]",fontsize=16)
-plt.ylabel(r"$F_{V_0}^{min}(B,U)$",fontsize=16)
-plt.title(r"3 Qubits, $N=3$, $\tau=2$, "+settings.backend.name+", i-ZNE",fontsize=16)
-plt.savefig(f"../plots/simulation6.pdf", format='pdf', bbox_inches='tight')
-'''
 
 """
 ##################  Submit 3Q Circuits ########################################
 """
-
-
-
-
 num_shots = int(1.6e3)
 
 sample_options = {

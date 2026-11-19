@@ -87,9 +87,9 @@ def time_estimate(circ,backend,shots):
 settings = EMSettings()
 if FakeRun:
     settings.backend  = FakeFez() # service.least_busy(operational=True,simulator=False)
-
-service = QiskitRuntimeService()
-settings.backend = service.backend("ibm_fez") 
+else:
+    service = QiskitRuntimeService()
+    settings.backend = service.backend("ibm_fez")
 
 settings.dd = True
 settings.twirl = True

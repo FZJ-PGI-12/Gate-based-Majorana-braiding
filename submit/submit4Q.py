@@ -87,9 +87,9 @@ def time_estimate(circ,backend,shots):
 settings = EMSettings()
 if FakeRun:
     settings.backend  = FakeFez() # service.least_busy(operational=True,simulator=False)
-
-service = QiskitRuntimeService()
-settings.backend = service.backend("ibm_fez") 
+else:
+    service = QiskitRuntimeService()
+    settings.backend = service.backend("ibm_fez")
 
 settings.dd = True
 settings.twirl = True
@@ -194,18 +194,6 @@ def setUpCirc(logical_circ, settings):
     for i,circ in enumerate(job_circs):
         circ.add_register(ClassicalRegister(num_qubits))
         circ.measure(qubits,[i for i in range(num_qubits)])
-        if FakeRun:
-            measurements = circ.get_instructions("measure")
-            qubits = np.array([circ.qregs[0].index(m.qubits[0]) for m in measurements])
-            clbits = np.array([circ.cregs[0].index(m.clbits[0]) for m in measurements])
-            argsort = np.argsort(clbits)
-            qubits = qubits[argsort]
-            clbits = clbits[argsort]
-
-            if i==0:
-                qubits_old = qubits
-            else:
-                assert all(qubits == qubits_old)
 
     
     inverses = [ ]

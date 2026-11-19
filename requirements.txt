@@ -1,7 +1,10 @@
-qiskit_ibm_runtime
+python==3.9
 qiskit==1.3.2
 qiskit_aer==0.16.1
 qiskit_experiments
+qiskit_ibm_runtime==0.43
 numpy
+scipy
 matplotlib
 uncertainties
+cmcrameri

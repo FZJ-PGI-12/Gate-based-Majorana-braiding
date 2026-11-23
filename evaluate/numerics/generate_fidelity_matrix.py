@@ -14,8 +14,8 @@ from joblib import Parallel, delayed
 import sys
 import os
 
-general_path = os.path.abspath(os.path.join(os.getcwd(), "../../../general"))
-sys.path.insert(0, general_path)
+circuit_path = os.path.abspath(os.path.join(os.getcwd(), "../../circuits"))
+sys.path.insert(0, curcuit_path)
 import two_qubit as two_q
 
 
@@ -78,7 +78,7 @@ data = {
     'tau_values': tau_values,
     'fidelity_matrix': fidelity_matrix.tolist()
 }
-with open(f'../data/fidelity_matrix_data{num}.json', 'w') as f:
+with open(f'../../data/fidelity_matrix_data{num}.json', 'w') as f:
     json.dump(data, f)
 
 

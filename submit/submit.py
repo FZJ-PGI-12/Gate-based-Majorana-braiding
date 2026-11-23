@@ -31,8 +31,8 @@ from transpiler_tools.custom_transpile import PauliTwirling
 num_qubits = 3
 
 # Local imports
-general_path = os.path.abspath(os.path.join(os.getcwd(), "../"))
-sys.path.insert(0, general_path)
+circuit_path = os.path.abspath(os.path.join(os.getcwd(), "../circuits"))
+sys.path.insert(0, circuit_path)
 if num_qubits == 3:
     import three_qubit as q_circuits
 if num_qubits == 4:

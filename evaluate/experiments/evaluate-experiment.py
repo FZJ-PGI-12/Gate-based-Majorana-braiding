@@ -23,8 +23,8 @@ num_qubits = 4
 num_pt = 16
 
 
-general_path = os.path.abspath(os.path.join(os.getcwd(), "../../"))
-sys.path.insert(0, general_path)
+circuit_path = os.path.abspath(os.path.join(os.getcwd(), "../../circuits"))
+sys.path.insert(0, circuit_path)
 
 
 if num_qubits == 3:

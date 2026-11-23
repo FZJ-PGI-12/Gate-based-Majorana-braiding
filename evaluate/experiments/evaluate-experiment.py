@@ -1,4 +1,7 @@
 
+import sys
+import os
+
 from qiskit import QuantumCircuit
 from qiskit.quantum_info import Statevector
 import numpy as np
@@ -14,10 +17,6 @@ import matplotlib.pyplot as plt
 import matplotlib
 
 matplotlib.style.use("paper.mplstyle")
-
-import sys
-import os
-
 
 num_qubits = 4
 num_pt = 16

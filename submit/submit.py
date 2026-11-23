@@ -28,7 +28,13 @@ sys.path.insert(0, tools_path)
 from transpiler_tools.settings import EMSettings
 from transpiler_tools.custom_transpile import PauliTwirling
 
-num_qubits = 3
+# set number of qubits
+num_qubits = 4
+
+# set number of shots and number of angles for the fidelity scan
+num_shots = int(1.6e3)
+n_samples = 8
+angles = np.arange(0, 2*np.pi, 2*np.pi/n_samples)
 
 # Local imports
 circuit_path = os.path.abspath(os.path.join(os.getcwd(), "../circuits"))
@@ -37,10 +43,6 @@ if num_qubits == 3:
     import three_qubit as q_circuits
 if num_qubits == 4:
     import four_qubit as q_circuits
-
-num_shots = int(1.6e3)
-n_samples = 8
-angles = np.arange(0, 2*np.pi, 2*np.pi/n_samples)
 
 circs = []
 N, tau = (2, 3)
@@ -241,7 +243,7 @@ if FakeRun:
     
     # Save fake job results for later processing
     for n, job in enumerate(jobs):
-        with open(f"fake_job_result{n}.json", "w") as f:
+        with open(f"../data/fake_job_result{n}.json", "w") as f:
             json.dump(job.result(), f, cls=RuntimeEncoder)
 else:
     # Use real IBM Quantum backend via Sampler
@@ -255,6 +257,6 @@ else:
     sampler = Sampler(mode=settings.backend, options=sample_options)
     jobs = [sampler.run(job_circ) for job_circ in sessionCircs]
     
-    # Save job IDs for real backend jobs
+    # Save job IDs for real backend jobs. You have to download the job results after execution from the IBM Quantum Platform
     job_ids = np.asarray([job.job_id() for job in jobs])
-    np.save("job_ids", job_ids)
+    np.save("../data/job_ids", job_ids)

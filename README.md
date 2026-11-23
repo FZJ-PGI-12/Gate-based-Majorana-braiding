@@ -27,3 +27,19 @@ with all required packages. Activate it with:
 ```bash
 conda activate gate-based-majorana-braiding
 ```
+
+### IBM Quantum account
+
+To run experiments on the [IBM Quantum Platform](https://quantum.cloud.ibm.com/),
+you need an account whose credentials are saved on your local machine.
+
+1. Create an account on the IBM Quantum Platform and copy your API token.
+2. Open `account.py` and insert your API token.
+3. Activate the environment and run the script once:
+
+   ```bash
+   conda activate gate-based-majorana-braiding
+   python account.py
+   ```
+
+The credentials are then stored locally, so you do not need to repeat this step.

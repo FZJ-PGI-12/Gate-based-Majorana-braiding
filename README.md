@@ -28,7 +28,7 @@ with all required packages. Activate it with:
 conda activate gate-based-majorana-braiding
 ```
 
-### IBM Quantum account
+### IBM Quantum account (optional)
 
 To run experiments on the [IBM Quantum Platform](https://quantum.cloud.ibm.com/),
 you need an account whose credentials are saved on your local machine.

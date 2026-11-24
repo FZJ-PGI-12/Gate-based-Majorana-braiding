@@ -240,7 +240,7 @@ def create_plots(num_qubits, results=None, angles=None, fake=False):
 
     mean = weighted_mean(vals,errs)
 
-    print(f"mean = {mean}")
+    print(f" >>> icZNE mean = {mean}")
 
     fig0, ax0 = plt.subplots(figsize=(6.2, 3))
     ax0.scatter(angles/np.pi,fidelities, marker='o', color="C2", label='Theory')
@@ -379,8 +379,8 @@ def create_plots(num_qubits, results=None, angles=None, fake=False):
         zv = zv_s.nominal_value
         zu = zv_s.std_dev
 
-        print("sZNE: "+str(zv_s))
-        print("icZNE: "+str(zv_ic))
+        print(" >>> sZNE:  "+str(zv_s))
+        print(" >>> icZNE: "+str(zv_ic))
 
         x0 = -0.5
         x1 = 5 - x0

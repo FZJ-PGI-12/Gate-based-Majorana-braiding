@@ -268,6 +268,7 @@ if FakeRun:
     evaluate_path = os.path.abspath(os.path.join(os.getcwd(), "../evaluate/experiments"))
     sys.path.insert(0, evaluate_path)
     import evaluate_experiment as eval
+    print(" >> evaluate")
     eval.create_plots(num_qubits=num_qubits, results=results, angles=angles, fake=True)
 else:
     # Use real IBM Quantum backend via Sampler

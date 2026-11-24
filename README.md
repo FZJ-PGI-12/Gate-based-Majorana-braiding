@@ -8,10 +8,9 @@ Code and data for "Gate-based Majorana braiding: Quantum simulation and top-tran
 Install a conda distribution if you do not have one yet. We use
 [conda-forge](https://conda-forge.org/) (for example via Miniforge).
 
-A working LaTeX installation is also required. Distributions are listed at the
-[LaTeX Project website](https://www.latex-project.org/get/). Common choices
+A working [LaTeX](https://www.latex-project.org/get/) installation is also required. Common distributions
 are [TeX Live](https://tug.org/texlive/) (Linux/macOS, via MacTeX on macOS)
-and [MiKTeX](https://miktex.org/download) (Windows).
+and [MiKTeX](https://miktex.org/) (Windows).
 
 ### Installation
 

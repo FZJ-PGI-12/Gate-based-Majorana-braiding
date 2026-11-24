@@ -48,7 +48,7 @@ def plot_paper_matrix():
                     origin='lower', aspect='auto', interpolation='none')
     cbar = fig.colorbar(im, ax=ax1, pad=0.03)
 
-    xpoints = range(0, N_max)
+    xpoints = range(N_max)
     ypoints = [(x+1)*np.pi/2*s-1 for x in xpoints]
     ax1.scatter(xpoints, ypoints, marker="X", s=40, facecolors='black',
                 edgecolors='white', linewidth=0.7)
@@ -69,10 +69,8 @@ def plot_paper_matrix():
     ax1.xaxis.set_minor_locator(MultipleLocator(1))
 
     # y-ticks
-    major_y = np.arange(np.pi*(s-1), tau_max*s-1, 2*np.pi*s)
+
     ax1.set_yticklabels([str(int(l)) for l in np.arange(1, tau_max/np.pi, 2)], fontsize=16)
-    all_minor = [x for n, x in enumerate(np.arange((s-1)*np.pi/2, tau_max*s-1, s*np.pi/2))
-                if n % 4 != 1]
     major_y = s*np.arange(1, tau_max/np.pi + 1e-9, 2)*np.pi - 1
     all_minor = s*np.arange(1, tau_max/(np.pi/2) + 1e-9)*np.pi/2 - 1
     ax1.set_yticks(major_y)
@@ -103,7 +101,7 @@ def plot_paper_matrix():
             origin='lower', aspect='auto', interpolation='none')
 
     xpoints = range(N_max)
-    ypoints = [(x+1)*np.pi/2*s for x in xpoints]
+    ypoints = [(x+1)*np.pi/2*s-1 for x in xpoints]
     ax2.scatter(xpoints, ypoints, marker="X", s=60, facecolors='black',
                 edgecolors='white', linewidth=0.7)
 
@@ -117,9 +115,11 @@ def plot_paper_matrix():
 
     # y-ticks
     ax2.tick_params(labelright=True, labelleft=False, pad=1)
-    major_y = np.arange((s-1)*np.pi, tau_max*s-1, s*np.pi)
     ax2.set_yticklabels([str(int(l)) for l in np.arange(1, tau_max/np.pi, 1)], fontsize=16)
-    all_minor = np.arange((s-1)*np.pi/2, tau_max*s-1, s*np.pi)
+
+    major_y = s*np.arange(1, tau_max/np.pi + 1e-9, 2)*np.pi - 1
+    all_minor = s*np.arange(1, tau_max/(np.pi/2) + 1e-9)*np.pi/2 - 1
+
     ax2.set_yticks(major_y)
     ax2.yaxis.set_minor_locator(MultipleLocator(s))
     ax2.yaxis.set_minor_formatter(plt.NullFormatter())
@@ -179,7 +179,7 @@ def plot_fidelity_matrix(data):
     cbar.set_label(r"$F_{V_0}^{\min}$", fontsize=20, rotation=0, labelpad=-60)
     cbar.ax.yaxis.label.set_position((0, 1.125))
     cbar.set_ticks([0,0.5, 0.999,0.9995,1])
-    cbar.ax.set_yticklabels([f'0',f'50%', f'99.9%',f'99.95%', f'100%'])
+    cbar.ax.set_yticklabels(['0',r'50\%', r'99.9\%',r'99.95\%', r'100\%'])
     cbar.ax.tick_params(labelsize=16)
     cbar.ax.minorticks_off()
     ax.set_aspect(1/s)
@@ -199,10 +199,8 @@ def plot_fidelity_matrix(data):
 
     # y-ticks
     ax.set_yticklabels([str(int(label)) for label in np.arange(1, tau_max/np.pi, 1)], fontsize=16)
-
-    major_ticks_y = s*np.arange(1, tau_max/np.pi + 1e-9, 2)*np.pi - 1
+    major_ticks_y = s*np.arange(1, tau_max/np.pi + 1e-9, 1)*np.pi - 1
     all_minor_ticks = s*np.arange(1, tau_max/(np.pi/2) + 1e-9)*np.pi/2 - 1
-
     ax.set_yticks(major_ticks_y)
     minor_ticks_y = np.setdiff1d(all_minor_ticks, major_ticks_y)
     ax.yaxis.set_minor_locator(MultipleLocator(s))
@@ -210,14 +208,8 @@ def plot_fidelity_matrix(data):
     ax.yaxis.set_ticks(minor_ticks_y, minor=True)
 
     # labels
-
     ax.set_xlabel(r"Trotter Steps $N$", fontsize=20, labelpad=10)
-    #ax.xaxis.set_label_position('top')
     ax.set_ylabel(r"Time Scale $\tau/\pi$", fontsize=20)
-
-
-    #ax.tick_params(labelbottom=False, labeltop=True, pad=1)
-
 
     fig.savefig(os.path.join(OUT_DIR,"fidelity-matrix.pdf"), format='pdf', bbox_inches='tight', pad_inches=0.3)
 

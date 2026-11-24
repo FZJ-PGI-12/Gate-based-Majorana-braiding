@@ -35,7 +35,7 @@ def plot_paper_matrix():
     full = load(os.path.join(DATA_DIR, 'fidelity_matrix_full.json'))
     zoom = load(os.path.join(DATA_DIR, 'fidelity_matrix_zoom.json'))
 
-    line_width = 4 / 3              # width of the zoom frame and connectors
+    line_width = 4 / 3
 
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7, 11),
                                    gridspec_kw=dict(height_ratios=[1, 1], hspace=hspace))

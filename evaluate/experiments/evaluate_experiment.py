@@ -17,7 +17,12 @@ from scipy.optimize import curve_fit
 import matplotlib.pyplot as plt
 import matplotlib
 
-matplotlib.style.use("paper.mplstyle")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+OUT_DIR = os.path.join(BASE_DIR, "../../plots") 
+os.makedirs(OUT_DIR, exist_ok=True)
+
+style_path = os.path.join(BASE_DIR, "paper.mplstyle")
+plt.style.use(style_path)
 
 num_pt = 16
 
@@ -56,7 +61,7 @@ def get_theory(angles,num_qubits):
 
 def get_measurements(job_result, fake = False):
     if fake:
-        job_result = job_result.get_counts()
+        #job_result = job_result.get_counts()
         measurements = [
             res for res in job_result[6*num_pt:]
         ]
@@ -106,7 +111,7 @@ def get_A(job_result, num_qubits ,num_shots,fake=False):
 #######################################################################################
 
 def getVal(job_result, num_qubits, num_shots, fake = False):
-    
+
     A,Ainv = get_A(job_result=job_result, num_qubits=num_qubits,num_shots=num_shots,fake=fake)
     
     eddt1 = np.array([np.matmul(Ainv,convert_measurements(res, num_qubits, fake=fake))[0].item() for res in job_result[:num_pt]])
@@ -198,6 +203,10 @@ def lin(l,a,b):
 def create_plots(num_qubits, results=None, angles=None, fake=False):
 
     os.makedirs("../../plots", exist_ok=True)
+    if fake:
+        fake_string = "fake-"
+    else:
+        fake_string = ""
 
     if results == None:
         if num_qubits == 3:
@@ -213,13 +222,17 @@ def create_plots(num_qubits, results=None, angles=None, fake=False):
                 results = json.load(f, cls=RuntimeDecoder)
 
         angles = np.array(info['angles'])
-        print(info)
 
     fidelities = get_theory(angles=angles, num_qubits=num_qubits)
     evaluations = []
 
     for res in results:
-        num_shots = results[0][0].data['c0'].num_shots
+        if fake:
+            num_shots = sum(res.get_counts(0).values())
+            res = res.get_counts()
+        else:
+            num_shots = results[0][0].data['c0'].num_shots
+
         evaluations += [job_analysis(job_result=res, num_qubits=num_qubits, num_shots=num_shots, fake = fake)]
 
     vals = np.array([ev['icZNE'][1].nominal_value for ev in evaluations])
@@ -228,7 +241,6 @@ def create_plots(num_qubits, results=None, angles=None, fake=False):
     mean = weighted_mean(vals,errs)
 
     print(f"mean = {mean}")
-
 
     fig0, ax0 = plt.subplots(figsize=(6.2, 3))
     ax0.scatter(angles/np.pi,fidelities, marker='o', color="C2", label='Theory')
@@ -257,7 +269,7 @@ def create_plots(num_qubits, results=None, angles=None, fake=False):
 
     fig0.tight_layout(pad=0.1)
 
-    fig0.savefig("../../plots/"+str(num_qubits)+"Q-fidelity-scan.pdf")
+    fig0.savefig(os.path.join(OUT_DIR, fake_string+str(num_qubits)+"Q-fidelity-scan.pdf"), format='pdf', bbox_inches='tight')
 
     #######################################################################################
 
@@ -322,7 +334,7 @@ def create_plots(num_qubits, results=None, angles=None, fake=False):
 
         fig1.tight_layout(pad=0.1)
 
-        fig1.savefig("../../plots/"+str(num_qubits)+"Q-icZNE-"+str(index)+".pdf", format='pdf', bbox_inches='tight')
+        fig1.savefig(os.path.join(OUT_DIR, fake_string+str(num_qubits)+"Q-icZNE-"+str(index)+".pdf"), format='pdf', bbox_inches='tight')
 
 
     #######################################################################################
@@ -368,7 +380,7 @@ def create_plots(num_qubits, results=None, angles=None, fake=False):
         zu = zv_s.std_dev
 
         print("sZNE: "+str(zv_s))
-
+        print("icZNE: "+str(zv_ic))
 
         x0 = -0.5
         x1 = 5 - x0
@@ -389,7 +401,4 @@ def create_plots(num_qubits, results=None, angles=None, fake=False):
 
         fig2.tight_layout(pad=0.1,w_pad=0.7)
 
-        fig2.savefig("../../plots/"+str(num_qubits)+"Q-ZNE-compare-"+str(index)+".pdf", format='pdf', bbox_inches='tight')
-
-
-create_plots(num_qubits=3)
+        fig2.savefig(os.path.join(OUT_DIR, fake_string+str(num_qubits)+"Q-ZNE-compare-"+str(index)+".pdf"), format='pdf', bbox_inches='tight')

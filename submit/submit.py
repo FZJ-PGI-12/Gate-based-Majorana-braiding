@@ -1,8 +1,8 @@
 
 # Standard library imports
-import json
 import os
 import sys
+import json
 
 # Third-party imports
 import numpy as np
@@ -18,8 +18,7 @@ from qiskit.transpiler.passes import (
     Optimize1qGatesSimpleCommutation,
     Optimize1qGatesDecomposition,
 )
-from qiskit_ibm_runtime import QiskitRuntimeService, SamplerV2 as Sampler
-from qiskit_ibm_runtime.fake_provider import FakeTorino, FakeFez, FakeBrisbane
+
 from qiskit_ibm_runtime import RuntimeEncoder, RuntimeDecoder
 from qiskit_experiments.library import CorrelatedReadoutError
 
@@ -27,6 +26,10 @@ tools_path = os.path.abspath(os.path.join(os.getcwd(), "./"))
 sys.path.insert(0, tools_path)
 from transpiler_tools.settings import EMSettings
 from transpiler_tools.custom_transpile import PauliTwirling
+
+#############################################################################
+########################    CONFIGURATION    ################################
+#############################################################################
 
 # set number of qubits
 num_qubits = 4
@@ -36,9 +39,40 @@ num_shots = int(1.6e3)
 n_samples = 8
 angles = np.arange(0, 2*np.pi, 2*np.pi/n_samples)
 
-# Local imports
+# Option
+FakeRun = True  # Set to False for real IBM Quantum execution
+
+settings = EMSettings()
+
+settings.dd = True
+settings.twirl = True
+
+#############################################################################
+#############################################################################
+#############################################################################
+
+print(" > CONFIGURATION")
+print(" >> qubit number: {num_qubits}")
+print(" >> shot number: {num_shots}")
+print(" >> sample number: {n_samples}")
+print(" >> fake backend: {FakeRun}")
+print(" >> dynamical decoupling: {settings.dd}")
+print(" >> pauli twirling: {settings.twirl}")
+
+print(" > [1/2] generate circuits")
+
+# Conditional imports (only needed for specific backend)
+if FakeRun:
+    from qiskit_aer import AerSimulator
+    from qiskit_ibm_runtime.fake_provider import FakeFez
+    settings.backend = FakeFez()
+else:
+    from qiskit_ibm_runtime import QiskitRuntimeService, SamplerV2 as Sampler
+    service = QiskitRuntimeService()
+    settings.backend = service.backend("ibm_fez")
 circuit_path = os.path.abspath(os.path.join(os.getcwd(), "../circuits"))
 sys.path.insert(0, circuit_path)
+# Conditional imports (only needed for specific qubit number)
 if num_qubits == 3:
     import three_qubit as q_circuits
 if num_qubits == 4:
@@ -60,25 +94,6 @@ for i in range(n_samples):
 
 def time_estimate(circ, backend, shots):
     return circ.duration * backend.dt * shots
-
-# Option
-FakeRun = True  # Set to False for real IBM Quantum execution
-
-# Conditional imports (only needed for specific modes)
-if FakeRun:
-    from qiskit_aer import AerSimulator
-
-settings = EMSettings()
-
-# Set backend based on FakeRun flag
-if FakeRun:
-    settings.backend = FakeFez()
-else:
-    service = QiskitRuntimeService()
-    settings.backend = service.backend("ibm_fez")
-
-settings.dd = True
-settings.twirl = True
 
 if "ecr" in settings.backend.operation_names:
     settings.gate_twirl = "ecr"
@@ -236,15 +251,24 @@ def setUpCirc(logical_circ, settings):
 sessionCircs = [setUpCirc(circ, settings) for circ in circs]
 
 # Execute jobs
+print(" > [2/2] execute jobs")
+
 if FakeRun:
     # Use AerSimulator with Fake Backend
     sim = AerSimulator.from_backend(settings.backend)
     jobs = [sim.run(circBundle, shots=num_shots) for circBundle in sessionCircs]
     
     # Save fake job results for later processing
+    results = []
     for n, job in enumerate(jobs):
+        res = job.result()
         with open(f"../data/fake_job_result{n}.json", "w") as f:
-            json.dump(job.result(), f, cls=RuntimeEncoder)
+            json.dump(res, f, cls=RuntimeEncoder)
+        results += [res]
+    evaluate_path = os.path.abspath(os.path.join(os.getcwd(), "../evaluate/experiments"))
+    sys.path.insert(0, evaluate_path)
+    import evaluate_experiment as eval
+    eval.create_plots(num_qubits=num_qubits, results=results, angles=angles, fake=True)
 else:
     # Use real IBM Quantum backend via Sampler
     sample_options = {

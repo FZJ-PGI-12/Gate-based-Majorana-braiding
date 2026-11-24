@@ -265,6 +265,7 @@ if FakeRun:
         with open(f"../data/fake_job_result{n}.json", "w") as f:
             json.dump(res, f, cls=RuntimeEncoder)
         results += [res]
+        print(f" >> job {n} - Done ")
     evaluate_path = os.path.abspath(os.path.join(os.getcwd(), "../evaluate/experiments"))
     sys.path.insert(0, evaluate_path)
     import evaluate_experiment as eval

@@ -52,12 +52,12 @@ settings.twirl = True
 #############################################################################
 
 print(" > CONFIGURATION")
-print(" >> qubit number: {num_qubits}")
-print(" >> shot number: {num_shots}")
-print(" >> sample number: {n_samples}")
-print(" >> fake backend: {FakeRun}")
-print(" >> dynamical decoupling: {settings.dd}")
-print(" >> pauli twirling: {settings.twirl}")
+print(f" >> qubit number: {num_qubits}")
+print(f" >> shot number: {num_shots}")
+print(f" >> sample number: {n_samples}")
+print(f" >> fake backend: {FakeRun}")
+print(f" >> dynamical decoupling: {settings.dd}")
+print(f" >> pauli twirling: {settings.twirl}")
 
 print(" > [1/2] generate circuits")
 
@@ -167,7 +167,7 @@ def setUpCirc(logical_circ, settings):
     clbits = np.array([tcirc.cregs[0].index(m.clbits[0]) for m in measurements])
     argsort = np.argsort(clbits)
     qubits = qubits[argsort]
-    print("layout: "+str(qubits))
+    print(" >> layout: "+str(qubits))
     
     em1 = em_transpile(settings,zne_level=1, initial_layout=qubits)
     em3 = em_transpile(settings,zne_level=3, initial_layout=qubits)

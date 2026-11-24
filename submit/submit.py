@@ -285,3 +285,5 @@ else:
     # Save job IDs for real backend jobs. You have to download the job results after execution from the IBM Quantum Platform
     job_ids = np.asarray([job.job_id() for job in jobs])
     np.save("../data/job_ids", job_ids)
+
+print(" > finished.")

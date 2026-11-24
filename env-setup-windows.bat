@@ -3,7 +3,7 @@ setlocal
 cd /d "%~dp0"
 
 echo [1/2] create conda environment...
-call conda env create --file environment.yml
+call conda env create --file environment_windows.yml
 if errorlevel 1 goto :error
 
 echo [2/2] install pip packages...

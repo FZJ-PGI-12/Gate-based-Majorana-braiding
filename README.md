@@ -15,7 +15,7 @@ from the repository root:
 
 | OS          | Command                  |
 |-------------|--------------------------|
-| Linux/macOS | `bash env-setup-bash.sh` |
+| Linux/macOS | `bash env-setup.sh` |
 | Windows     | `env-setup-windows.bat`  |
 
 On Windows, run the script from an Anaconda/Miniconda/Miniforge Prompt so

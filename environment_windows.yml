@@ -1,0 +1,22 @@
+name: gate-based-majorana-braiding
+channels:
+  - conda-forge
+dependencies:
+  - bzip2=1.0.8
+  - ca-certificates=2026.11.20
+  - libexpat=2.9.0
+  - libffi=3.7.0
+  - liblzma=5.8.3
+  - libsqlite=3.54.1
+  - libzlib=1.3.2
+  - openssl=3.6.5
+  - pip=25.2
+  - python=3.9.23
+  - setuptools=80.9.0
+  - tk=8.6.13
+  - ucrt=10.0.26100.0
+  - vc=14.5
+  - vc14_runtime=14.51.36247
+  - vcomp14=14.51.36247
+  - wheel=0.45.1
+

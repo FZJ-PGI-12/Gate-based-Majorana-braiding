@@ -68,8 +68,16 @@ def ryzx(theta):
 	circ.rz(np.pi/2, 0)
 	return circ.decompose()
 
-''' returns braiding trotterization circuit for U '''
 def braiding_circuit(N,tau):
+    """Returns braiding trotterization circuit for U.
+
+    Parameters:
+        N (int): Number of trotter steps.
+        tau (float): Timescale of the braiding protocol.
+
+    Returns:
+        QuantumCircuit: Trotterized braiding circuit approximating U.
+    """
     circ = QuantumCircuit(4)
     Delta_t = tau / N
     # add circuit for times from 0 to 2tau
@@ -89,14 +97,22 @@ def braiding_circuit(N,tau):
         circ.append(ryx(2*Delta_t*eps2(time=time,tau=tau)), [0,1])
     return circ
 
-''' returns the optimal braid gate B '''
 def braid_gate():
+    """Returns the optimal braid gate S.
+
+    Returns:
+        QuantumCircuit: Circuit implementing the braid gate S.
+    """
     circ = QuantumCircuit(4)
     circ.append(ryzx(-np.pi/2), [0,1,2])
     return circ
 
-''' returns preparation circuit for a basis ground state '''
 def basis_proj():
+    """Returns preparation circuit for a basis state.
+
+    Returns:
+        QuantumCircuit: Preparation circuit for a basis state.
+    """
     prep = QuantumCircuit(4)
     prep.rx(np.pi/2,1)
     prep.z(3)
@@ -107,15 +123,31 @@ def basis_proj():
     prep.h(2)
     return prep
 
-''' returns the statevector of a basis ground state '''
 def basis_vect(i1,i3,i4):
+    """Returns the statevector of a basis ground state.
+
+    Parameters:
+        i1 (int): Bit (0 or 1) fixing fermion L.
+        i3 (int): Bit (0 or 1) fixing fermion R.
+        i4 (int): Bit (0 or 1) fixing fermion b.
+
+    Returns:
+        Statevector: Statevector of the selected basis ground state.
+    """
     state = Statevector.from_label(f"{i4}{i3}0{i1}")
     prep = basis_proj()
     return state.evolve(prep)
 
 
-''' returns the praparation circuit for the minimum state ( cos(phi/2) |min1> + sin(phi/2) |min2> ) '''
 def min_prep(phi):
+    """Returns the preparation circuit for the minimum state ( cos(phi/2) |min1> + i sin(phi/2) |min2> ).
+
+    Parameters:
+        phi (float): Angle of the superposition between |min1> and |min2>.
+
+    Returns:
+        QuantumCircuit: Preparation circuit for the minimum state.
+    """
     prep = QuantumCircuit(4)
     prep.rx(np.pi/2,0)
     prep.cx(0,2)
@@ -123,8 +155,12 @@ def min_prep(phi):
     prep.append(basis_proj(),[0,1,2,3])
     return prep
 
-''' returns the initial Hamiltonian as a circuit '''
 def H0():
+    """Returns the initial Hamiltonian as a circuit.
+
+    Returns:
+        QuantumCircuit: Circuit corresponding to the initial Hamiltonian H0.
+    """
     H = QuantumCircuit(4)
     H.y(1)
     H.z(2)

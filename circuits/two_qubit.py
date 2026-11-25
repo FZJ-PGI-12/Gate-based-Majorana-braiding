@@ -55,7 +55,6 @@ def ryy(theta):
     circ.rz(np.pi/2, 1)
     return circ.decompose()
 
-
 def rxy(theta):
     circ = QuantumCircuit(2)
     circ.rz(-np.pi/2, 1)
@@ -63,9 +62,16 @@ def rxy(theta):
     circ.rz(np.pi/2, 1)
     return circ.decompose()
 
-
-''' returns braiding trotterization circuit for U '''
 def braiding_circuit(N,tau):
+    """Returns braiding trotterization circuit for U.
+
+    Parameters:
+        N (int): Number of trotter steps.
+        tau (float): Timescale of the braiding protocol.
+
+    Returns:
+        QuantumCircuit: Trotterized braiding circuit approximating U.
+    """
     circ = QuantumCircuit(2)
     Delta_t = tau / N
     # add circuit for times from 0 to 2tau
@@ -85,8 +91,12 @@ def braiding_circuit(N,tau):
         circ.append(ryy(2*Delta_t*eps2(time=time,tau=tau)), [0,1])
     return circ
 
-''' returns the optimal braid gate B '''
 def braid_gate():
+    """Returns the optimal braid gate S.
+
+    Returns:
+        QuantumCircuit: Circuit implementing the braid gate S.
+    """
     S = QuantumCircuit(2)
     S.rz(np.pi/2,0)
     return S.decompose()

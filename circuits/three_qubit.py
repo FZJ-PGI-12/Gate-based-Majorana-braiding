@@ -69,8 +69,16 @@ def ryzx(theta):
 	return circ.decompose()
 
 
-''' returns braiding trotterization circuit for U '''
 def braiding_circuit(N,tau):
+    """Returns braiding trotterization circuit for U.
+
+    Parameters:
+        N (int): Number of trotter steps.
+        tau (float): Timescale of the braiding protocol.
+
+    Returns:
+        QuantumCircuit: Trotterized braiding circuit approximating U.
+    """
     circ = QuantumCircuit(3)
     Delta_t = tau / N
     # add circuit for times from 0 to 2tau
@@ -90,12 +98,20 @@ def braiding_circuit(N,tau):
         circ.append(ryx(2*Delta_t*eps2(time=time,tau=tau)), [0,1])
     return circ
 
-''' returns the optimal braid gate B '''
 def braid_gate():
-    return ryzx(-np.pi/2)
+	"""Returns the optimal braid gate S.
 
-''' returns preparation circuit for a basis ground state '''
+    Returns:
+        QuantumCircuit: Circuit implementing the braid gate S.
+    """
+	return ryzx(-np.pi/2)
+
 def basis_prep(i1,i3):
+    """Returns preparation circuit for a basis state.
+
+    Returns:
+        QuantumCircuit: Preparation circuit for a basis state.
+    """
     prep = QuantumCircuit(3)
     if i1 == 1:
         prep.x(0)
@@ -103,14 +119,29 @@ def basis_prep(i1,i3):
         prep.x(2)
     return prep
 
-''' returns the statevector of a basis ground state '''
 def basis_vect(i1,i3):
+    """Returns the statevector of a basis ground state.
+
+    Parameters:
+        i1 (int): Bit (0 or 1) fixing fermion L.
+        i3 (int): Bit (0 or 1) fixing fermion R.
+
+    Returns:
+        Statevector: Statevector of the selected basis ground state.
+    """
     string = f"{i3}0{i1}"
     state = Statevector.from_label(string)
     return state
 
-''' returns the praparation circuit for the minimum state ( cos(phi/2) |min1> + sin(phi/2) |min2> ) / sqrt(2) '''
 def min_prep(phi):
+    """Returns the preparation circuit for the minimum state ( cos(phi/2) |min1> + i sin(phi/2) |min2> ).
+
+    Parameters:
+        phi (float): Angle of the superposition between |min1> and |min2>.
+
+    Returns:
+        QuantumCircuit: Preparation circuit for the minimum state.
+    """
     prep = QuantumCircuit(3)
     prep.rx(np.pi/2,0)
     prep.cx(0,2)

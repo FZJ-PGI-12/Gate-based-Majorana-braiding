@@ -82,10 +82,10 @@ for t_idx, row in results:
 
 
 data = {
-    'N_values': N_values,
-    'tau_values': tau_values,
-    'fidelity_matrix': fidelity_matrix.tolist()
+    "N_values": N_values,
+    "tau_values": tau_values,
+    "fidelity_matrix": fidelity_matrix.tolist()
 }
-with open(os.path.join(DATA_DIR,"fidelity_matrix_data.json"), 'w') as f:
+with open(os.path.join(DATA_DIR,"fidelity_matrix_data.json"), "w") as f:
     json.dump(data, f)
 print(" > finished.")

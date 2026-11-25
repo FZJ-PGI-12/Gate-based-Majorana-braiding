@@ -1,11 +1,4 @@
 
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""
-Created on Mon Dec 18 17:08:55 2023
-
-@author: live_ke
-"""
 import sys
 
 import numpy as np
@@ -20,10 +13,6 @@ from qiskit.transpiler.passes import ALAPScheduleAnalysis, PadDynamicalDecouplin
                                      GatesInBasis, Optimize1qGatesSimpleCommutation, Optimize1qGatesDecomposition
 from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
 
-
-#TODO: make sure there are self consistent tags. For example with mitigation_layout_error, check that
-#      the kwargs can be the circuit tags
-# change generate_transpiler to deal with receiving settings
 
 """########################### Transpiler ##################################"""
 def generate_pauli_twirling_sets( two_qubit_gate ):
@@ -165,7 +154,7 @@ def generate_transpiler( settings, initial_layout = None ):
     else:
         backend_name = backend.name()
 
-    if(' simulator' not in backend_name ):
+    if(" simulator" not in backend_name ):
         scheduling_method = None
     else:
         scheduling_method = None
@@ -182,7 +171,7 @@ def generate_transpiler( settings, initial_layout = None ):
     if( settings.twirl ):
         pass_manager.pre_layout = logical_opt
         
-    if( settings.dd and 'simulator' not in backend_name ):
+    if( settings.dd and "simulator" not in backend_name ):
         backend_durations = InstructionDurations.from_backend(settings.backend)
         dd_seq = [ XGate(), XGate() ]
         scheduling_pm = PassManager(
@@ -193,7 +182,7 @@ def generate_transpiler( settings, initial_layout = None ):
         )
         pass_manager.scheduling = scheduling_pm
         
-    if(settings.zne and 'simulator' not in backend_name):
+    if(settings.zne and "simulator" not in backend_name):
         tmp_dict = dict()
         for op in backend.operations:
             if( op.name != settings.gate_twirl ):
@@ -219,7 +208,7 @@ def generate_transpiler( settings, initial_layout = None ):
 
 """######################### Twirl, TREX, transpile ########################"""
 def generate_x( N ):
-    flip = ['I','X']
+    flip = ["I","X"]
     string = [flip[i] for i in np.random.randint(0,high=2,size=N) ]
     return string
 
@@ -229,7 +218,7 @@ def trex_pass( circ_base, trex_gates, initial_layout = None ):
         registers = initial_layout.get_registers()
         num_qubits = 0
         for reg in registers:
-            if(reg.name != 'ancilla'):
+            if(reg.name != "ancilla"):
                 num_qubits += reg.size
                 register = reg
         Pq = generate_x(num_qubits)
@@ -247,8 +236,8 @@ def trex_pass( circ_base, trex_gates, initial_layout = None ):
 def trex( settings, circ_base, initial_layouts = None ):
     N_circs = settings.ncirc
     trex_gates = dict()
-    trex_gates['I'] = IGate()
-    trex_gates['X'] = XGate()
+    trex_gates["I"] = IGate()
+    trex_gates["X"] = XGate()
 
     circs = []
     Pqs   = []
@@ -311,23 +300,23 @@ class EMTranspiler( ):
         self.settings = settings
     
     def mitigation_layout_error( self, mitigation_type, **kwargs):
-        print(mitigation_type+' is on and the transpiler produced different qubit layouts!',flush=True)
-        params = ''
+        print(mitigation_type+" is on and the transpiler produced different qubit layouts!",flush=True)
+        params = ""
         for key in kwargs.keys():
-            params  += key + '= ' + str(kwargs[key]) + '\t'
-        sys.exit('Transpiler produced different layouts for '+\
-                 params + '!')
+            params  += key + "= " + str(kwargs[key]) + "\t"
+        sys.exit("Transpiler produced different layouts for "+\
+                 params + "!")
 
     def check_trex_transpiled_layouts( self, trans_circs, trans_calibration_circs, **kwargs ):
         if( len(trans_circs) != len(trans_calibration_circs) ):
-            sys.exit('Unequal number of TREX circuits between real circuits and calibration')
+            sys.exit("Unequal number of TREX circuits between real circuits and calibration")
         
         calibration_layouts = [ get_transpiled_layout( circ ) for circ in trans_calibration_circs ]
         
         for circ_i in range(len(trans_circs)):
             if( get_transpiled_layout( trans_circs[circ_i] ) != calibration_layouts[circ_i] ):
                 self.mitigation_layout_error( 
-                    'TREX'
+                    "TREX"
                 )
         
     def transpile( self, circ_base, initial_layouts = None ):
@@ -360,7 +349,7 @@ class EMTranspiler( ):
             if( not all_same ):
                 if( settings.zne ):
                     self.mitigation_layout_error( 
-                        'ZNE'
+                        "ZNE"
                     )
                         
                 trans_circs = []
@@ -384,13 +373,13 @@ class EMTranspiler( ):
                 
                 # add ancialla register to abstract circuit
                 for register in registers:
-                    if(register.name == 'ancilla'):
+                    if(register.name == "ancilla"):
                         ancilla = register
                 
                 for circ in circs:
                     add = True
                     for reg in circ.qregs:
-                        if( reg.name == 'ancilla' ):
+                        if( reg.name == "ancilla" ):
                             add = False
                     if( add ):
                         circ.add_register( ancilla )
@@ -412,7 +401,7 @@ class EMTranspiler( ):
                     if( settings.zne ):
                         # layouts must all be identical.
                         self.mitigation_layout_error( 
-                            'ZNE'
+                            "ZNE"
                         )
         
         if( settings.trex ):

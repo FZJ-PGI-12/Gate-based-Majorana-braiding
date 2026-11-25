@@ -40,9 +40,9 @@ def get_theory(angles,num_qubits):
     num_samples = len(angles)
     fidelities = np.zeros(num_samples)
     if num_qubits == 3:
-        state = Statevector.from_label('000')
+        state = Statevector.from_label("000")
     if num_qubits == 4:
-        state = Statevector.from_label('0000')
+        state = Statevector.from_label("0000")
     N, tau = (2,3)
     U = q_circuits.braiding_circuit(N=N,tau=tau)
     B_dag = q_circuits.braid_gate().inverse()
@@ -174,10 +174,10 @@ def job_analysis(job_result, num_qubits, num_shots, fake = False):
     param_s,zv_s = sZNE(eddts)
     param_ic,zv_ic = icZNE(eddts, einvddts, num_qubits)
     errs = [[get_e(i, num_qubits) for i in einvddts[0]]] + [[get_e(i, num_qubits) for i in einvddts[1]]] + [[get_e(i, num_qubits) for i in einvddts[2]]]
-    return {'errs': errs,
-           'fids': eddts,
-           'standardZNE': [param_s,zv_s],
-           'icZNE': [param_ic,zv_ic]}
+    return {"errs": errs,
+           "fids": eddts,
+           "standardZNE": [param_s,zv_s],
+           "icZNE": [param_ic,zv_ic]}
 
 
 #######################################################################################
@@ -221,7 +221,7 @@ def create_plots(num_qubits, results=None, angles=None, fake=False):
             with open(os.path.join(DATA_DIR,"4Q_experiment_results.json"), "r") as f:
                 results = json.load(f, cls=RuntimeDecoder)
 
-        angles = np.array(info['angles'])
+        angles = np.array(info["angles"])
 
     fidelities = get_theory(angles=angles, num_qubits=num_qubits)
     evaluations = []
@@ -231,22 +231,22 @@ def create_plots(num_qubits, results=None, angles=None, fake=False):
             num_shots = sum(res.get_counts(0).values())
             res = res.get_counts()
         else:
-            num_shots = results[0][0].data['c0'].num_shots
+            num_shots = results[0][0].data["c0"].num_shots
 
         evaluations += [job_analysis(job_result=res, num_qubits=num_qubits, num_shots=num_shots, fake = fake)]
 
-    vals = np.array([ev['icZNE'][1].nominal_value for ev in evaluations])
-    errs = np.array([ev['icZNE'][1].std_dev for ev in evaluations])
+    vals = np.array([ev["icZNE"][1].nominal_value for ev in evaluations])
+    errs = np.array([ev["icZNE"][1].std_dev for ev in evaluations])
 
     mean = weighted_mean(vals,errs)
 
     print(f" >>> icZNE mean = {mean}")
 
     fig0, ax0 = plt.subplots(figsize=(6.2, 3))
-    ax0.scatter(angles/np.pi,fidelities, marker='o', color="C2", label='Theory')
-    ax0.errorbar(angles/np.pi,vals, yerr = errs, color="C0", marker="o", ls='none', label = "Experiment")
-    ax0.plot(np.arange(-10,10,0.01), [mean.nominal_value for i in np.arange(-10,10,0.01)], color="C0", label='Weighted Mean',linewidth=1.2)
-    ax0.plot(np.arange(-10,10,0.01), [mean.nominal_value+mean.std_dev for i in np.arange(-10,10,0.01)], linestyle="dashed", color="C0", label='Uncertainty',linewidth=1.2)
+    ax0.scatter(angles/np.pi,fidelities, marker="o", color="C2", label="Theory")
+    ax0.errorbar(angles/np.pi,vals, yerr = errs, color="C0", marker="o", ls="none", label = "Experiment")
+    ax0.plot(np.arange(-10,10,0.01), [mean.nominal_value for i in np.arange(-10,10,0.01)], color="C0", label="Weighted Mean",linewidth=1.2)
+    ax0.plot(np.arange(-10,10,0.01), [mean.nominal_value+mean.std_dev for i in np.arange(-10,10,0.01)], linestyle="dashed", color="C0", label="Uncertainty",linewidth=1.2)
     ax0.plot(np.arange(-10,10,0.01), [mean.nominal_value-mean.std_dev for i in np.arange(-10,10,0.01)], linestyle="dashed", color="C0",linewidth=1.2)
     ax0.set_xlim([-0.1,2])
     if num_qubits == 3:
@@ -262,14 +262,14 @@ def create_plots(num_qubits, results=None, angles=None, fake=False):
 
     handles, labels = ax0.get_legend_handles_labels()
     order = [0,3,1,2]
-    ax0.legend([handles[i] for i in order], [labels[i] for i in order],loc='upper left', bbox_to_anchor=(1, 0.75))
+    ax0.legend([handles[i] for i in order], [labels[i] for i in order],loc="upper left", bbox_to_anchor=(1, 0.75))
 
     ax0.set_xlabel(r"Angle $\phi/\pi$")
     ax0.set_ylabel(r"Gate Fidelity $F(\phi)$")
 
     fig0.tight_layout(pad=0.1)
 
-    fig0.savefig(os.path.join(OUT_DIR, fake_string+str(num_qubits)+"Q-fidelity-scan.pdf"), format='pdf', bbox_inches='tight')
+    fig0.savefig(os.path.join(OUT_DIR, fake_string+str(num_qubits)+"Q-fidelity-scan.pdf"), format="pdf", bbox_inches="tight")
     plt.close(fig0)
 
     #######################################################################################
@@ -277,7 +277,7 @@ def create_plots(num_qubits, results=None, angles=None, fake=False):
     for index in range(len(angles)):
 
         ev = evaluations[index]
-        param_ic,zv_ic = ev['icZNE']
+        param_ic,zv_ic = ev["icZNE"]
         popt = param_ic[0]
         pcov = param_ic[1]
         zv = zv_ic.nominal_value
@@ -293,7 +293,7 @@ def create_plots(num_qubits, results=None, angles=None, fake=False):
         fig1, ax1 = plt.subplots(figsize=(4.5, 3))
 
         x0 = -5e-3
-        x1 = max(ev['errs'][2])-x0
+        x1 = max(ev["errs"][2])-x0
 
         # Linien + Extrapolation
         ax1.plot(np.arange(x0,x1,0.001),
@@ -305,18 +305,13 @@ def create_plots(num_qubits, results=None, angles=None, fake=False):
         ax1.errorbar([0],[zv],yerr=zu, marker="X", color="black")
         ax1.scatter([0],[zv],marker="X",s=150,color="black",label="Extrapolation")
 
-        # Legende für Linien/Extrapolation (z.B. unten links)
         leg1 = ax1.legend(loc="lower left")
         ax1.add_artist(leg1)
 
-        # Scatter mit Handles speichern
-        sc1 = ax1.scatter(ev['errs'][0],ev['fids'][0],color="C0",marker="o", label="1 CZ")
-        sc2 = ax1.scatter(ev['errs'][1],ev['fids'][1],color="C1",marker="x", label="3 CZ")
-        sc3 = ax1.scatter(ev['errs'][2],ev['fids'][2],color="C2",marker="v", label="5 CZ")
+        sc1 = ax1.scatter(ev["errs"][0],ev["fids"][0],color="C0",marker="o", label="1 CZ")
+        sc2 = ax1.scatter(ev["errs"][1],ev["fids"][1],color="C1",marker="x", label="3 CZ")
+        sc3 = ax1.scatter(ev["errs"][2],ev["fids"][2],color="C2",marker="v", label="5 CZ")
 
-
-
-        # zweite Legende NUR für Scatter oben rechts
         ax1.legend(handles=[sc1, sc2, sc3],
                 labels=["1 CZ", "3 CZ", "5 CZ"],
                 loc="upper right",
@@ -335,7 +330,7 @@ def create_plots(num_qubits, results=None, angles=None, fake=False):
 
         fig1.tight_layout(pad=0.1)
 
-        fig1.savefig(os.path.join(OUT_DIR, fake_string+str(num_qubits)+"Q-icZNE-"+str(index)+".pdf"), format='pdf', bbox_inches='tight')
+        fig1.savefig(os.path.join(OUT_DIR, fake_string+str(num_qubits)+"Q-icZNE-"+str(index)+".pdf"), format="pdf", bbox_inches="tight")
         plt.close(fig1)
 
 
@@ -343,7 +338,7 @@ def create_plots(num_qubits, results=None, angles=None, fake=False):
 
     for index in range(len(angles)):
         ev = evaluations[index]
-        param_ic,zv_ic = ev['icZNE']
+        param_ic,zv_ic = ev["icZNE"]
         popt = param_ic[0]
         pcov = param_ic[1]
         zv = zv_ic.nominal_value
@@ -357,7 +352,7 @@ def create_plots(num_qubits, results=None, angles=None, fake=False):
             y1 = 1.05
 
         x0 = -5e-3
-        x1 = max(ev['errs'][2])-x0
+        x1 = max(ev["errs"][2])-x0
 
         fig2, (ax2, ax3) = plt.subplots(1, 2, figsize=(7, 3))
 
@@ -365,9 +360,9 @@ def create_plots(num_qubits, results=None, angles=None, fake=False):
         ax2.plot(np.arange(x0,x1,0.001),fidelities[0]*np.ones(len(np.arange(x0,x1,0.001))),color="black", lw=2, ls=":",alpha=0.5, label="Exact")
         ax2.errorbar([0],[zv],yerr=zu, marker="X", color="black")
         ax2.scatter([0],[zv],marker="X",s=150,color="black",label="Extrapolation")
-        ax2.scatter(ev['errs'][0],ev['fids'][0],color="C0",marker="o")
-        ax2.scatter(ev['errs'][1],ev['fids'][1],color="C1",marker="x")
-        ax2.scatter(ev['errs'][2],ev['fids'][2],color="C2",marker="v")
+        ax2.scatter(ev["errs"][0],ev["fids"][0],color="C0",marker="o")
+        ax2.scatter(ev["errs"][1],ev["fids"][1],color="C1",marker="x")
+        ax2.scatter(ev["errs"][2],ev["fids"][2],color="C2",marker="v")
         ax2.set_title("Inverted Circuit ZNE")
         ax2.legend()
         ax2.set_xlabel(r"Error Strength $\epsilon$")
@@ -375,7 +370,7 @@ def create_plots(num_qubits, results=None, angles=None, fake=False):
         ax2.set_xlim([x0,x1])
         ax2.set_ylim([y0,y1])
 
-        param_s,zv_s = ev['standardZNE']
+        param_s,zv_s = ev["standardZNE"]
         popt = param_s[0]
         pcov = param_s[1]
         zv = zv_s.nominal_value
@@ -386,9 +381,9 @@ def create_plots(num_qubits, results=None, angles=None, fake=False):
 
         x0 = -0.5
         x1 = 5 - x0
-        ax3.scatter(np.ones(16),ev['fids'][0],color="C0",marker="o")
-        ax3.scatter(3*np.ones(16),ev['fids'][1],color="C1",marker="x")
-        ax3.scatter(5*np.ones(16),ev['fids'][2],color="C2",marker="v")
+        ax3.scatter(np.ones(16),ev["fids"][0],color="C0",marker="o")
+        ax3.scatter(3*np.ones(16),ev["fids"][1],color="C1",marker="x")
+        ax3.scatter(5*np.ones(16),ev["fids"][2],color="C2",marker="v")
         ax3.plot(np.arange(x0, 5-x0,0.01),exp(np.arange(x0, 5-x0,0.01),popt[0],popt[1]),color="black",linestyle="--")
         ax3.plot(np.arange(x0, 5-x0,0.01),fidelities[0]*np.ones(len(np.arange(x0, 5-x0,0.01))),color="black", lw=2, ls=":",alpha=0.5)
         ax3.errorbar([0],[zv],yerr= zu,color="black")
@@ -403,5 +398,5 @@ def create_plots(num_qubits, results=None, angles=None, fake=False):
 
         fig2.tight_layout(pad=0.1,w_pad=0.7)
 
-        fig2.savefig(os.path.join(OUT_DIR, fake_string+str(num_qubits)+"Q-ZNE-compare-"+str(index)+".pdf"), format='pdf', bbox_inches='tight')
+        fig2.savefig(os.path.join(OUT_DIR, fake_string+str(num_qubits)+"Q-ZNE-compare-"+str(index)+".pdf"), format="pdf", bbox_inches="tight")
         plt.close(fig2)

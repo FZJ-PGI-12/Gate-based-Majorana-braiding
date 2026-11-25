@@ -25,13 +25,13 @@ hspace = 0.2
 
 
 def load(fn):
-    with open(fn, 'r') as f:
+    with open(fn, "r") as f:
         return json.load(f)
 
 def plot_paper_matrix():
     DATA_DIR = os.path.join(BASE_DIR, "../../data")
-    full = load(os.path.join(DATA_DIR, 'fidelity_matrix_full.json'))
-    zoom = load(os.path.join(DATA_DIR, 'fidelity_matrix_zoom.json'))
+    full = load(os.path.join(DATA_DIR, "fidelity_matrix_full.json"))
+    zoom = load(os.path.join(DATA_DIR, "fidelity_matrix_zoom.json"))
 
     line_width = 4 / 3
 
@@ -39,26 +39,26 @@ def plot_paper_matrix():
                                    gridspec_kw=dict(height_ratios=[1, 1], hspace=hspace))
 
     # ---------------- main plot ----------------
-    tau_max = max(full['tau_values'])
-    N_max = max(full['N_values'])
-    s = round(1 / full['tau_values'][0])
+    tau_max = max(full["tau_values"])
+    N_max = max(full["N_values"])
+    s = round(1 / full["tau_values"][0])
 
-    im = ax1.imshow(full['fidelity_matrix'], cmap=cmap, norm=norm,
-                    origin='lower', aspect='auto', interpolation='none')
+    im = ax1.imshow(full["fidelity_matrix"], cmap=cmap, norm=norm,
+                    origin="lower", aspect="auto", interpolation="none")
     cbar = fig.colorbar(im, ax=ax1, pad=0.03)
 
     ax1.scatter(range(N_max), [(x + 1) * np.pi / 2 * s - 1 for x in range(N_max)],
-                marker="X", s=40, facecolors='black', edgecolors='white', linewidth=0.7)
+                marker="X", s=40, facecolors="black", edgecolors="white", linewidth=0.7)
 
     cbar.set_label(r"$F_{V_0}^{\min}$", fontsize=20, rotation=0, labelpad=-60)
     cbar.ax.yaxis.label.set_position((0, 1.125))
     cbar.set_ticks([0, 0.5, 0.999, 0.9995, 1])
-    cbar.ax.set_yticklabels(['0', r'50\%', r'99.9\%', r'99.95\%', r'100\%'])
+    cbar.ax.set_yticklabels(["0", r"50\%", r"99.9\%", r"99.95\%", r"100\%"])
     cbar.ax.tick_params(labelsize=16)
     cbar.ax.minorticks_off()
 
     ax1.set_aspect(1 / s)
-    ax1.set_ylim(0, len(full['fidelity_matrix']))
+    ax1.set_ylim(0, len(full["fidelity_matrix"]))
 
     # x-ticks
     ax1.set_xticks(np.arange(0, N_max, 6))
@@ -76,24 +76,24 @@ def plot_paper_matrix():
 
     # labels
     ax1.set_xlabel(r"Trotter Steps $N$", fontsize=20, labelpad=10)
-    ax1.xaxis.set_label_position('top')
+    ax1.xaxis.set_label_position("top")
     ax1.set_ylabel(r"Time Scale $\tau/\pi$", fontsize=20)
     ax1.tick_params(labelbottom=False, labeltop=True, pad=1)
 
     # ---------------- zoom plot ----------------
-    zoom_tau_max = max(zoom['tau_values'])
-    zoom_N_max = max(zoom['N_values'])
-    zoom_s = round(1 / zoom['tau_values'][0])
+    zoom_tau_max = max(zoom["tau_values"])
+    zoom_N_max = max(zoom["N_values"])
+    zoom_s = round(1 / zoom["tau_values"][0])
 
-    ax2.imshow(zoom['fidelity_matrix'], cmap=cmap, norm=norm,
-               origin='lower', aspect='auto', interpolation='none')
+    ax2.imshow(zoom["fidelity_matrix"], cmap=cmap, norm=norm,
+               origin="lower", aspect="auto", interpolation="none")
 
     ax2.scatter(range(zoom_N_max),
                 [(x + 1) * np.pi / 2 * zoom_s - 1 for x in range(zoom_N_max)],
-                marker="X", s=60, facecolors='black', edgecolors='white', linewidth=0.7)
+                marker="X", s=60, facecolors="black", edgecolors="white", linewidth=0.7)
 
     ax2.set_aspect(1 / zoom_s)
-    ax2.set_ylim(0, len(zoom['fidelity_matrix']))
+    ax2.set_ylim(0, len(zoom["fidelity_matrix"]))
 
     # x-ticks
     ax2.set_xticks(np.arange(0, zoom_N_max, 2))
@@ -112,7 +112,7 @@ def plot_paper_matrix():
     # labels
     ax2.set_xlabel(r"Trotter Steps $N$", fontsize=20)
     ax2.set_ylabel(r"Time Scale $\tau/\pi$", fontsize=20)
-    ax2.yaxis.set_label_position('right')
+    ax2.yaxis.set_label_position("right")
     ax2.tick_params(labelright=True, labelleft=False, pad=1)
 
     for sp in ax2.spines.values():
@@ -123,7 +123,7 @@ def plot_paper_matrix():
     x0, x1 = -1, 19.5
     y0, y1 = 0, 20.5 * zoom_s
     ax1.add_patch(patches.Rectangle((x0, y0), x1 - x0, y1 - y0,
-                                    linewidth=line_width, edgecolor='black', facecolor='none'))
+                                    linewidth=line_width, edgecolor="black", facecolor="none"))
 
     # ---------------- shift zoom panel ----------------
     fig.canvas.draw()
@@ -138,35 +138,35 @@ def plot_paper_matrix():
                                ((x1, y1), (1, 1))]:
         fig.add_artist(ConnectionPatch(xyA=(xa, ya), coordsA=ax1.transData,
                                        xyB=(xb, yb), coordsB=ax2.transAxes,
-                                       color='black', lw=line_width, zorder=10))
+                                       color="black", lw=line_width, zorder=10))
 
-    fig.savefig(os.path.join(OUT_DIR, "paper-fidelity-matrix.pdf"), format='pdf', bbox_inches='tight')
+    fig.savefig(os.path.join(OUT_DIR, "paper-fidelity-matrix.pdf"), format="pdf", bbox_inches="tight")
 
 def plot_fidelity_matrix(data):
-    tau_max = max(data['tau_values'])
-    N_max = max(data['N_values'])
-    s = round(1/data['tau_values'][0])
+    tau_max = max(data["tau_values"])
+    N_max = max(data["N_values"])
+    s = round(1/data["tau_values"][0])
 
     fig, ax = plt.subplots()
 
-    im = ax.imshow(data['fidelity_matrix'], cmap=cmap, norm=norm, origin='lower',
-                   aspect='auto', interpolation='none')
+    im = ax.imshow(data["fidelity_matrix"], cmap=cmap, norm=norm, origin="lower",
+                   aspect="auto", interpolation="none")
     cbar = fig.colorbar(im, ax=ax)
 
     xpoints = range(N_max)
     ypoints = [(x + 1) * np.pi / 2 * s - 1 for x in xpoints]
-    ax.scatter(xpoints, ypoints, marker="X", s=40, facecolors='black',
-               edgecolors='white', linewidth=0.7)
+    ax.scatter(xpoints, ypoints, marker="X", s=40, facecolors="black",
+               edgecolors="white", linewidth=0.7)
 
     cbar.set_label(r"$F_{V_0}^{\min}$", fontsize=20, rotation=0, labelpad=-60)
     cbar.ax.yaxis.label.set_position((0, 1.125))
     cbar.set_ticks([0, 0.5, 0.999, 0.9995, 1])
-    cbar.ax.set_yticklabels(['0', r'50\%', r'99.9\%', r'99.95\%', r'100\%'])
+    cbar.ax.set_yticklabels(["0", r"50\%", r"99.9\%", r"99.95\%", r"100\%"])
     cbar.ax.tick_params(labelsize=16)
     cbar.ax.minorticks_off()
 
     ax.set_aspect(1/s)
-    ax.set_ylim(0, len(data['fidelity_matrix']))
+    ax.set_ylim(0, len(data["fidelity_matrix"]))
 
     # x-ticks
     interval = 2
@@ -189,5 +189,5 @@ def plot_fidelity_matrix(data):
     ax.set_xlabel(r"Trotter Steps $N$", fontsize=20, labelpad=10)
     ax.set_ylabel(r"Time Scale $\tau/\pi$", fontsize=20)
 
-    fig.savefig(os.path.join(OUT_DIR, "fidelity-matrix.pdf"), format='pdf',
-                bbox_inches='tight', pad_inches=0.3)
+    fig.savefig(os.path.join(OUT_DIR, "fidelity-matrix.pdf"), format="pdf",
+                bbox_inches="tight", pad_inches=0.3)

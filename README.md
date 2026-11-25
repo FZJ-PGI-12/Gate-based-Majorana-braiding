@@ -55,7 +55,7 @@ The credentials are then stored locally, so you do not need to repeat this step.
 The repository is organized as follows:
 
 ```text
-Gate-based-Majorana-braiding/
+root/
 ├── circuits/
 ├── data/
 ├── evaluate/
@@ -64,6 +64,12 @@ Gate-based-Majorana-braiding/
 └── submit/
     └── transpiler_tools/
 ```
+
+- `root/circuits/` contains code to generate the native Trotterized time evolution circuits
+- `root/data/` contains the full input and output data of our 3 qubit and 4 qubit experiments on `ibm_fez` and the numerical data for evaluating the minimum gate fidelity in dependance of $N$ and $\tau$
+- `root/evaluate/experiments` contains code to evaluate experimental output data of real and fake backends
+- `root/evaluate/numerics` contains code to generate and evaluate numerical data of the minimum gate fidelity in dependance of $N$ and $\tau$
+- `root/submit` contains code to prepare circuits with error-mitigation and submit them to the IBM Quantum Platform of running them locally on a fake backend. The subfolder `transpiler_tools/` contains additional settings and methods for error-mitigation
 
 ### Reproduction of paper figures
 

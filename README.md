@@ -92,7 +92,7 @@ The data are exported to `root/data/fidelity_matrix_data.json` and automatically
 
 #### Experimental data
 
-Go to `root/submit/`. The script `submit.py` is preconfigured to run a fake experiment locally on `FakeFez()`, which reproduces the data of our 4-qubit experiment. Open a terminal and run:
+Go to `root/submit/`. The script `submit.py` is preconfigured to run a fake experiment locally on `FakeFez()`, which produces data analogous to our 4-qubit experiment. Open a terminal and run:
 
 ```bash
 conda activate gate-based-majorana-braiding
@@ -100,3 +100,8 @@ python submit.py
 ```
 
 The data are exported to `root/data/fake_job_results.json`. They are automatically evaluated, and the figures are saved in `root/plots/`. These include the scan of the minimum gate fidelity and all corresponding zero-noise extrapolations.
+
+##### Running on real hardware
+
+To run real experiments on `ibm_fez` via the IBM Quantum Platform, set `FakeRun = False` in the configuration of `submit.py`. The jobs are submitted through your IBM Quantum account, which you must set up beforehand (see [IBM Quantum account](#ibm-quantum-account-optional)).
+In this mode, only the job IDs are exported to `root/data/`. Once the jobs have finished on the cloud, you need to load and evaluate the results separately.

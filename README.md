@@ -59,9 +59,9 @@ root/
 ```
 
 - `circuits/`: code to generate the native Trotterized time-evolution circuits.
-- `data/`: full input and output data of our 3-qubit and 4-qubit experiments on `ibm_fez`, and the numerical data for the minimum gate fidelity as a function of \(N\) and \(\tau\).
+- `data/`: full input and output data of our 3-qubit and 4-qubit experiments on `ibm_fez`, and the numerical data for the minimum gate fidelity as a function of $N$ and $\tau$.
 - `evaluate/experiments/`: code to evaluate experimental output data from real and fake backends.
-- `evaluate/numerics/`: code to generate and evaluate numerical data for the minimum gate fidelity as a function of \(N\) and \(\tau\).
+- `evaluate/numerics/`: code to generate and evaluate numerical data for the minimum gate fidelity as a function of $N$ and $\tau$.
 - `submit/`: code to prepare circuits with error mitigation and to submit them to the IBM Quantum Platform or run them locally on a fake backend. The subfolder `transpiler_tools/` contains additional settings and methods for error mitigation.
 
 ### Reproduction of paper figures
@@ -81,7 +81,7 @@ The following scripts reproduce the data automatically.
 
 #### Numerical data
 
-Go to `root/evaluate/numerics/`. The script `generate_fidelity_matrix.py` is preconfigured to produce numerical data for the minimum gate fidelity at medium resolution, for \(N = 1, \dots, 7\) and \(\tau \in [0, 7]\). Open a terminal and run:
+Go to `root/evaluate/numerics/`. The script `generate_fidelity_matrix.py` is preconfigured to produce numerical data for the minimum gate fidelity at medium resolution, for $N = 1, \dots, 7$ and $\tau \in [0, 7]$. Open a terminal and run:
 
 ```bash
 conda activate gate-based-majorana-braiding

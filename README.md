@@ -52,6 +52,19 @@ The credentials are then stored locally, so you do not need to repeat this step.
 
 ## How to use
 
+The repository is organized as follows:
+
+```text
+Gate-based-Majorana-braiding/
+├── circuits/
+├── data/
+├── evaluate/
+│   ├── experiments/
+│   └── numerics/
+└── submit/
+    └── transpiler_tools/
+```
+
 ### Reproduction of paper figures
 
 

@@ -22,14 +22,17 @@ from qiskit.transpiler.passes import (
 from qiskit_ibm_runtime import RuntimeEncoder, RuntimeDecoder
 from qiskit_experiments.library import CorrelatedReadoutError
 
-tools_path = os.path.abspath(os.path.join(os.getcwd(), "./"))
-sys.path.insert(0, tools_path)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_DIR = os.path.join(BASE_DIR, "../data")
+CIRC_DIR = os.path.join(BASE_DIR, "../circuits")
+EVAL_DIR = os.path.join(BASE_DIR, "../evaluate/experiments")
+
 from transpiler_tools.settings import EMSettings
 from transpiler_tools.custom_transpile import PauliTwirling
 
-#############################################################################
-########################    CONFIGURATION    ################################
-#############################################################################
+###############################################################################
+#############################    CONFIGURATION    #############################
+###############################################################################
 
 # set number of qubits
 num_qubits = 4
@@ -47,9 +50,9 @@ settings = EMSettings()
 settings.dd = True
 settings.twirl = True
 
-#############################################################################
-#############################################################################
-#############################################################################
+###############################################################################
+###############################################################################
+###############################################################################
 
 print(" > CONFIGURATION")
 print(f" >> qubit number: {num_qubits}")
@@ -61,7 +64,7 @@ print(f" >> pauli twirling: {settings.twirl}")
 
 print(" > [1/2] generate circuits")
 
-# Conditional imports (only needed for specific backend)
+# Conditional imports
 if FakeRun:
     from qiskit_aer import AerSimulator
     from qiskit_ibm_runtime.fake_provider import FakeFez
@@ -70,9 +73,8 @@ else:
     from qiskit_ibm_runtime import QiskitRuntimeService, SamplerV2 as Sampler
     service = QiskitRuntimeService()
     settings.backend = service.backend("ibm_fez")
-circuit_path = os.path.abspath(os.path.join(os.getcwd(), "../circuits"))
-sys.path.insert(0, circuit_path)
-# Conditional imports (only needed for specific qubit number)
+
+sys.path.insert(0, CIRC_DIR)
 if num_qubits == 3:
     import three_qubit as q_circuits
 if num_qubits == 4:
@@ -262,12 +264,11 @@ if FakeRun:
     results = []
     for n, job in enumerate(jobs):
         res = job.result()
-        with open(f"../data/fake_job_result{n}.json", "w") as f:
-            json.dump(res, f, cls=RuntimeEncoder)
         results += [res]
         print(f" >> job {n} - Done ")
-    evaluate_path = os.path.abspath(os.path.join(os.getcwd(), "../evaluate/experiments"))
-    sys.path.insert(0, evaluate_path)
+    with open(os.path.join(DATA_DIR, "fake_job_results.json"), "w") as f:
+        json.dump(results, f, cls=RuntimeEncoder)
+    sys.path.insert(0, EVAL_DIR)
     import evaluate_experiment as eval
     print(" >> evaluate")
     eval.create_plots(num_qubits=num_qubits, results=results, angles=angles, fake=True)
@@ -285,6 +286,6 @@ else:
     
     # Save job IDs for real backend jobs. You have to download the job results after execution from the IBM Quantum Platform
     job_ids = np.asarray([job.job_id() for job in jobs])
-    np.save("../data/job_ids", job_ids)
+    np.save(os.path.join(DATA_DIR, "job_ids"), job_ids)
 
 print(" > finished.")

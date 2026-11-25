@@ -1,5 +1,6 @@
 # Gate-based-Majorana-braiding
-Code and data for "Gate-based Majorana braiding: Quantum simulation and top-transmon proposal"
+
+This repositiory provides code and data for "Gate-based Majorana braiding: Quantum simulation and top-transmon proposal"
 
 ## Setting up the environment
 
@@ -47,3 +48,13 @@ you need an account whose credentials are saved on your local machine.
    ```
 
 The credentials are then stored locally, so you do not need to repeat this step.
+
+
+## How to use
+
+### Reproduction of paper figures
+
+
+
+### Generate new data
+

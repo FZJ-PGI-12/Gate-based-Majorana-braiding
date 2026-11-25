@@ -19,8 +19,6 @@ plt.style.use(style_path)
 cmap = cmc.vik
 norm = mcolors.TwoSlopeNorm(vmin=0.0, vcenter=0.999, vmax=1.0)
 
-
-
 dx = 0.08      
 dy = 0.02    
 hspace = 0.2  
@@ -193,9 +191,3 @@ def plot_fidelity_matrix(data):
 
     fig.savefig(os.path.join(OUT_DIR, "fidelity-matrix.pdf"), format='pdf',
                 bbox_inches='tight', pad_inches=0.3)
-
-plot_paper_matrix()
-
-DATA_DIR = os.path.join(BASE_DIR, "../../data")
-data = load(os.path.join(DATA_DIR,"fidelity_matrix_data.json"))
-plot_fidelity_matrix(data)

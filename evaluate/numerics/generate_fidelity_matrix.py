@@ -6,8 +6,11 @@ from joblib import Parallel, delayed
 import sys
 import os
 
-circuit_path = os.path.abspath(os.path.join(os.getcwd(), "../../circuits"))
-sys.path.insert(0, circuit_path)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_DIR = os.path.join(BASE_DIR, "../../data")
+CIRC_DIR = os.path.join(BASE_DIR, "../../circuits")
+
+sys.path.insert(0, CIRC_DIR)
 import two_qubit as two_q
 
 def scan_gate_fidelity(N,tau):
@@ -19,7 +22,7 @@ def scan_gate_fidelity(N,tau):
     lambda_plus = op.data[1,1]
 
     samples = 10000
-    phis = np.linspace(0,2*np.pi,samples)
+    phis = np.linspace(0,np.pi/2,samples)
     fidelities = np.zeros(samples)
 
     for i in range(samples):
@@ -40,9 +43,29 @@ def compute_row(t_idx, tau_values, N_values):
 
 print(" > start")
 
+###############################################################################
+#############################    CONFIGURATION    #############################
+###############################################################################
+
 N_max = 7
-tau_max = 7
-s = 16
+tau_max = 7   # should be an integer multiple of 1/s
+s = 32        # controls the resolution in tau direction.
+
+# paper configurations:
+
+## full matrix:
+### N_max = 60
+### tau_max = 60.5
+### s = 128
+
+## zoom matrix:
+### N_max = 20
+### tau_max = 20.5
+### s = 128
+
+###############################################################################
+###############################################################################
+###############################################################################
 
 N_values = list(range(1,(N_max+1)))
 tau_values = [x / s for x in range(1, int(s*(tau_max)+1))]
@@ -63,7 +86,6 @@ data = {
     'tau_values': tau_values,
     'fidelity_matrix': fidelity_matrix.tolist()
 }
-with open(f'../../data/fidelity_matrix_data.json', 'w') as f:
+with open(os.path.join(DATA_DIR,"fidelity_matrix_data.json"), 'w') as f:
     json.dump(data, f)
-
 print(" > finished.")

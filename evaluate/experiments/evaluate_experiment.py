@@ -18,6 +18,8 @@ import matplotlib.pyplot as plt
 import matplotlib
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_DIR = os.path.join(BASE_DIR, "../../data")
+CIRC_DIR = os.path.join(BASE_DIR, "../../circuits")
 OUT_DIR = os.path.join(BASE_DIR, "../../plots") 
 os.makedirs(OUT_DIR, exist_ok=True)
 
@@ -29,8 +31,7 @@ num_pt = 16
 #######################################################################################
 
 def get_theory(angles,num_qubits):
-    circuit_path = os.path.abspath(os.path.join(os.getcwd(), "../../circuits"))
-    sys.path.insert(0, circuit_path)
+    sys.path.insert(0, CIRC_DIR)
     if num_qubits == 3:
         import three_qubit as q_circuits
     if num_qubits == 4:
@@ -202,7 +203,6 @@ def lin(l,a,b):
 
 def create_plots(num_qubits, results=None, angles=None, fake=False):
 
-    os.makedirs("../../plots", exist_ok=True)
     if fake:
         fake_string = "fake-"
     else:
@@ -210,15 +210,15 @@ def create_plots(num_qubits, results=None, angles=None, fake=False):
 
     if results == None:
         if num_qubits == 3:
-            with open("../../data/3Q_experiment_info.json", "r") as f:
+            with open(os.path.join(DATA_DIR,"3Q_experiment_info.json"), "r") as f:
                 info = json.load(f, cls=RuntimeDecoder)
-            with open("../../data/3Q_experiment_results.json", "r") as f:
+            with open(os.path.join(DATA_DIR,"3Q_experiment_results.json"), "r") as f:
                 results = json.load(f, cls=RuntimeDecoder)
 
         if num_qubits == 4:
-            with open("../../data/4Q_experiment_info.json", "r") as f:
+            with open(os.path.join(DATA_DIR,"4Q_experiment_info.json"), "r") as f:
                 info = json.load(f, cls=RuntimeDecoder)
-            with open("../../data/4Q_experiment_results.json", "r") as f:
+            with open(os.path.join(DATA_DIR,"4Q_experiment_results.json"), "r") as f:
                 results = json.load(f, cls=RuntimeDecoder)
 
         angles = np.array(info['angles'])
@@ -270,6 +270,7 @@ def create_plots(num_qubits, results=None, angles=None, fake=False):
     fig0.tight_layout(pad=0.1)
 
     fig0.savefig(os.path.join(OUT_DIR, fake_string+str(num_qubits)+"Q-fidelity-scan.pdf"), format='pdf', bbox_inches='tight')
+    plt.close(fig0)
 
     #######################################################################################
 
@@ -335,6 +336,7 @@ def create_plots(num_qubits, results=None, angles=None, fake=False):
         fig1.tight_layout(pad=0.1)
 
         fig1.savefig(os.path.join(OUT_DIR, fake_string+str(num_qubits)+"Q-icZNE-"+str(index)+".pdf"), format='pdf', bbox_inches='tight')
+        plt.close(fig1)
 
 
     #######################################################################################
@@ -402,3 +404,4 @@ def create_plots(num_qubits, results=None, angles=None, fake=False):
         fig2.tight_layout(pad=0.1,w_pad=0.7)
 
         fig2.savefig(os.path.join(OUT_DIR, fake_string+str(num_qubits)+"Q-ZNE-compare-"+str(index)+".pdf"), format='pdf', bbox_inches='tight')
+        plt.close(fig2)

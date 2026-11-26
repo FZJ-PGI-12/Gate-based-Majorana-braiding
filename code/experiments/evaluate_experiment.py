@@ -19,7 +19,7 @@ import matplotlib
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "../../data")
-CIRC_DIR = os.path.join(BASE_DIR, "../../circuits")
+CIRC_DIR = os.path.join(BASE_DIR, "../circuits")
 OUT_DIR = os.path.join(BASE_DIR, "../../plots") 
 os.makedirs(OUT_DIR, exist_ok=True)
 

@@ -23,9 +23,8 @@ from qiskit_ibm_runtime import RuntimeEncoder, RuntimeDecoder
 from qiskit_experiments.library import CorrelatedReadoutError
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.join(BASE_DIR, "../data")
+DATA_DIR = os.path.join(BASE_DIR, "../../data")
 CIRC_DIR = os.path.join(BASE_DIR, "../circuits")
-EVAL_DIR = os.path.join(BASE_DIR, "../evaluate/experiments")
 
 from transpiler_tools.settings import EMSettings
 from transpiler_tools.custom_transpile import PauliTwirling
@@ -268,7 +267,6 @@ if FakeRun:
         print(f" >> job {n} - Done ")
     with open(os.path.join(DATA_DIR, "fake_job_results.json"), "w") as f:
         json.dump(results, f, cls=RuntimeEncoder)
-    sys.path.insert(0, EVAL_DIR)
     import evaluate_experiment as eval
     print(" >> evaluate")
     eval.create_plots(num_qubits=num_qubits, results=results, angles=angles, fake=True)

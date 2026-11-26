@@ -49,20 +49,18 @@ The credentials are then stored locally, so you do not need to repeat this step.
 
 ```text
 root/
-├── circuits/
-├── data/
-├── evaluate/
+├── code/
+│   ├── circuits/
 │   ├── experiments/
+|   |   └── transpiler_tools/
 │   └── numerics/
-└── submit/
-    └── transpiler_tools/
+└── data/
 ```
 
-- `circuits/`: code to generate the native Trotterized time-evolution circuits.
+- `code/circuits/`: code to generate the native Trotterized time-evolution circuits.
+- `code/experiments/`: code to submit jobs and evaluate experimental output data from real and fake backends.
+- `code/numerics/`: code to generate and evaluate numerical data for the minimum gate fidelity as a function of $N$ and $\tau$.
 - `data/`: full input and output data of our 3-qubit and 4-qubit experiments on `ibm_fez`, and the numerical data for the minimum gate fidelity as a function of $N$ and $\tau$.
-- `evaluate/experiments/`: code to evaluate experimental output data from real and fake backends.
-- `evaluate/numerics/`: code to generate and evaluate numerical data for the minimum gate fidelity as a function of $N$ and $\tau$.
-- `submit/`: code to prepare circuits with error mitigation and to submit them to the IBM Quantum Platform or run them locally on a fake backend. The subfolder `transpiler_tools/` contains additional settings and methods for error mitigation.
 
 ### Reproduction of paper figures
 
@@ -73,7 +71,7 @@ conda activate gate-based-majorana-braiding
 python paper-figures.py
 ```
 
-The script wraps functions from `evaluate/experiments/evaluate_experiment.py` and `evaluate/numerics/evaluate_fidelity_matrix` to generate the numerical and experimental figures of the paper. The figures are exported as PDF files to `root/plots/`.
+The script wraps functions from `./code/experiments/evaluate_experiment.py` and `./code/numerics/evaluate_fidelity_matrix.py` to generate the numerical and experimental figures of the paper. The figures are exported as PDF files to `root/plots/`.
 
 ### Generate new data
 
@@ -81,7 +79,7 @@ The following scripts reproduce the data automatically.
 
 #### Numerical data
 
-Go to `root/evaluate/numerics/`. The script `generate_fidelity_matrix.py` is preconfigured to produce numerical data for the minimum gate fidelity at medium resolution, for $N = 1, \dots, 7$ and $\tau \in [0, 7]$. Open a terminal and run:
+Go to `root/code/numerics/`. The script `generate_fidelity_matrix.py` is preconfigured to produce numerical data for the minimum gate fidelity at medium resolution, for $N = 1, \dots, 7$ and $\tau \in [0, 7]$. Open a terminal and run:
 
 ```bash
 conda activate gate-based-majorana-braiding
@@ -92,7 +90,7 @@ The data are exported to `root/data/fidelity_matrix_data.json` and automatically
 
 #### Experimental data
 
-Go to `root/submit/`. The script `submit.py` is preconfigured to run a fake experiment locally on `FakeFez()`, which produces data analogous to our 4-qubit experiment. Open a terminal and run:
+Go to `root/code/experiments`. The script `submit.py` is preconfigured to run a fake experiment locally on `FakeFez()`, which produces data analogous to our 4-qubit experiment. Open a terminal and run:
 
 ```bash
 conda activate gate-based-majorana-braiding

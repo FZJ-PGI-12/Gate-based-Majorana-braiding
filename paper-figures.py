@@ -2,8 +2,8 @@ import os
 import sys
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-EXP_DIR = os.path.join(BASE_DIR, "evaluate/experiments")
-NUM_DIR = os.path.join(BASE_DIR, "evaluate/numerics")
+EXP_DIR = os.path.join(BASE_DIR, "code/experiments")
+NUM_DIR = os.path.join(BASE_DIR, "code/numerics")
 
 sys.path.insert(0, NUM_DIR)
 import evaluate_fidelity_matrix

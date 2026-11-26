@@ -8,7 +8,7 @@ import os
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "../../data")
-CIRC_DIR = os.path.join(BASE_DIR, "../../circuits")
+CIRC_DIR = os.path.join(BASE_DIR, "../circuits")
 
 sys.path.insert(0, CIRC_DIR)
 import two_qubit as two_q

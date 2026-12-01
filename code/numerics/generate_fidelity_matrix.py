@@ -2,16 +2,13 @@ import numpy as np
 import json
 from qiskit.quantum_info import Operator
 from joblib import Parallel, delayed
-
-import sys
 import os
+
+from code.circuits import two_qubit as two_q
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "../../data")
-CIRC_DIR = os.path.join(BASE_DIR, "../circuits")
 
-sys.path.insert(0, CIRC_DIR)
-import two_qubit as two_q
 
 def scan_gate_fidelity(N,tau):
     circ = two_q.braiding_circuit(N=N,tau=tau)
@@ -29,7 +26,7 @@ def scan_gate_fidelity(N,tau):
         phi = phis[i]
         fidelities[i] = np.abs( lambda_minus*np.sin(phi/2)**2 + lambda_plus*np.cos(phi/2)**2 )**2
 
-    return (phis,fidelities)
+    return phis, fidelities
 
 def compute_row(t_idx, tau_values, N_values):
     tau = tau_values[t_idx]

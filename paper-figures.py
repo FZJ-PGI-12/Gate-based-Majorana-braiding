@@ -1,17 +1,7 @@
-import os
-import sys
-
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-EXP_DIR = os.path.join(BASE_DIR, "code/experiments")
-NUM_DIR = os.path.join(BASE_DIR, "code/numerics")
-
-sys.path.insert(0, NUM_DIR)
-import evaluate_fidelity_matrix
+from code.numerics import evaluate_fidelity_matrix
+from code.experiments import evaluate_experiment
 
 evaluate_fidelity_matrix.plot_paper_matrix()
-
-sys.path.insert(0, EXP_DIR)
-import evaluate_experiment
 
 evaluate_experiment.create_plots(3)
 evaluate_experiment.create_plots(4)

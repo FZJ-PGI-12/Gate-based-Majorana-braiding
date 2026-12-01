@@ -204,9 +204,8 @@ def generate_transpiler( settings, initial_layout = None ):
 
     return pass_manager
 
-"""#########################################################################"""
-
-"""######################### Twirl, TREX, transpile ########################"""
+#########################################################################
+######################### Twirl, TREX, transpile ########################
 def generate_x( N ):
     flip = ["I","X"]
     string = [flip[i] for i in np.random.randint(0,high=2,size=N) ]
@@ -277,8 +276,6 @@ def get_transpiled_layout( trans_circ ):
         Final layout of virtual qubits to physical qubits
 
     """
-
-    
     TranspiledLayout = trans_circ.layout
     if( TranspiledLayout.final_layout != None ):
         layout = TranspiledLayout.final_layout
@@ -308,13 +305,13 @@ class EMTranspiler( ):
                  params + "!")
 
     def check_trex_transpiled_layouts( self, trans_circs, trans_calibration_circs, **kwargs ):
-        if( len(trans_circs) != len(trans_calibration_circs) ):
+        if len(trans_circs) != len(trans_calibration_circs) :
             sys.exit("Unequal number of TREX circuits between real circuits and calibration")
         
         calibration_layouts = [ get_transpiled_layout( circ ) for circ in trans_calibration_circs ]
         
         for circ_i in range(len(trans_circs)):
-            if( get_transpiled_layout( trans_circs[circ_i] ) != calibration_layouts[circ_i] ):
+            if get_transpiled_layout( trans_circs[circ_i] ) != calibration_layouts[circ_i]:
                 self.mitigation_layout_error( 
                     "TREX"
                 )
@@ -323,7 +320,7 @@ class EMTranspiler( ):
         settings = self.settings
         
         N_circs = settings.ncirc
-        if( settings.trex ):
+        if settings.trex :
             circs, Pqs = trex(
                 settings,
                 circ_base, 
@@ -392,19 +389,20 @@ class EMTranspiler( ):
             
             trans_circs = transpiler.run( circs )
             
-            """ force all the circuits to run on the same physical qubits """
-            #TODO: Make this cleaner, look for a solution rather than exiting with error
+            # force all the circuits to run on the same physical qubits
+            # ??? What should we do with that TODO?
+            # TODO: Make this cleaner, look for a solution rather than exiting with error
             
             layout0 = get_transpiled_layout( trans_circs[0] )
             for circ_i, circ in enumerate( trans_circs ):
-                if( get_transpiled_layout( circ ) != layout0 ):
-                    if( settings.zne ):
+                if get_transpiled_layout( circ ) != layout0 :
+                    if settings.zne :
                         # layouts must all be identical.
                         self.mitigation_layout_error( 
                             "ZNE"
                         )
         
-        if( settings.trex ):
+        if settings.trex :
             for circ_i, circ in enumerate( trans_circs ):
                 circ.name = Pqs[circ_i]
                 
@@ -429,7 +427,7 @@ class EMTranspiler( ):
         
         final_calibration_layouts = [ get_transpiled_layout( circ ) for circ in trans_calibration_circs ]
         
-        """ Check that the TREX calibration circuits have the same final_layout """
+        # Check that the TREX calibration circuits have the same final_layout
         self.check_trex_transpiled_layouts( 
             trans_circs, 
             trans_calibration_circs

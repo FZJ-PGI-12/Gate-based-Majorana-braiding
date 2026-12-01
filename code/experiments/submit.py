@@ -1,7 +1,5 @@
-
 # Standard library imports
 import os
-import sys
 import json
 
 # Third-party imports
@@ -65,6 +63,7 @@ print(" > [1/2] generate circuits")
 
 # Conditional imports
 if FakeRun:
+    import evaluate_experiment as eval
     from qiskit_aer import AerSimulator
     from qiskit_ibm_runtime.fake_provider import FakeFez
     settings.backend = FakeFez()
@@ -73,11 +72,12 @@ else:
     service = QiskitRuntimeService()
     settings.backend = service.backend("ibm_fez")
 
-sys.path.insert(0, CIRC_DIR)
 if num_qubits == 3:
-    import three_qubit as q_circuits
-if num_qubits == 4:
-    import four_qubit as q_circuits
+    from code.circuits import three_qubit as q_circuits
+elif num_qubits == 4:
+    from code.circuits import four_qubit as q_circuits
+else:
+    raise ValueError("Invalid number of qubits")
 
 circs = []
 N, tau = (2, 3)
@@ -136,7 +136,7 @@ def setUpCirc(logical_circ, settings):
                 ]
             )
             pass_manager.scheduling += scheduling_pm
-        if( settings.twirl ):
+        if settings.twirl :
             pass_manager.post_optimization = PassManager( [ PauliTwirling(settings.gate_twirl, zne_level=zne_level) ] )
             pass_manager.post_optimization += generate_preset_pass_manager(
                 settings.base_ol,
@@ -267,7 +267,6 @@ if FakeRun:
         print(f" >> job {n} - Done ")
     with open(os.path.join(DATA_DIR, "fake_job_results.json"), "w") as f:
         json.dump(results, f, cls=RuntimeEncoder)
-    import evaluate_experiment as eval
     print(" >> evaluate")
     eval.create_plots(num_qubits=num_qubits, results=results, angles=angles, fake=True)
 else:

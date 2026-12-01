@@ -1,27 +1,17 @@
-
-import sys
 import os
 import json
 
 from qiskit import QuantumCircuit
 from qiskit.quantum_info import Statevector
+from qiskit_ibm_runtime import RuntimeDecoder
+from uncertainties import ufloat, umath
 import numpy as np
 from scipy.optimize import curve_fit
 import matplotlib.pyplot as plt
-from uncertainties import ufloat, unumpy, umath
-
-from qiskit_ibm_runtime import QiskitRuntimeService, RuntimeEncoder, RuntimeDecoder
-
-import numpy as np
-from scipy.optimize import curve_fit
-import matplotlib.pyplot as plt
-import matplotlib
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "../../data")
-CIRC_DIR = os.path.join(BASE_DIR, "../circuits")
-OUT_DIR = os.path.join(BASE_DIR, "../../plots") 
-os.makedirs(OUT_DIR, exist_ok=True)
+OUT_DIR = os.path.join(BASE_DIR, "../../plots")
 
 style_path = os.path.join(BASE_DIR, "paper.mplstyle")
 plt.style.use(style_path)
@@ -31,18 +21,17 @@ num_pt = 16
 #######################################################################################
 
 def get_theory(angles,num_qubits):
-    sys.path.insert(0, CIRC_DIR)
     if num_qubits == 3:
-        import three_qubit as q_circuits
-    if num_qubits == 4:
-        import four_qubit as q_circuits
+        from code.circuits import three_qubit as q_circuits
+        state = Statevector.from_label("000")
+    elif num_qubits == 4:
+        from code.circuits import four_qubit as q_circuits
+        state = Statevector.from_label("0000")
+    else:
+        raise ValueError('num_qubits must be 3 or 4')
 
     num_samples = len(angles)
     fidelities = np.zeros(num_samples)
-    if num_qubits == 3:
-        state = Statevector.from_label("000")
-    if num_qubits == 4:
-        state = Statevector.from_label("0000")
     N, tau = (2,3)
     U = q_circuits.braiding_circuit(N=N,tau=tau)
     B_dag = q_circuits.braid_gate().inverse()
@@ -62,7 +51,6 @@ def get_theory(angles,num_qubits):
 
 def get_measurements(job_result, fake = False):
     if fake:
-        #job_result = job_result.get_counts()
         measurements = [
             res for res in job_result[6*num_pt:]
         ]
@@ -340,7 +328,6 @@ def create_plots(num_qubits, results=None, angles=None, fake=False):
         ev = evaluations[index]
         param_ic,zv_ic = ev["icZNE"]
         popt = param_ic[0]
-        pcov = param_ic[1]
         zv = zv_ic.nominal_value
         zu = zv_ic.std_dev
 
@@ -372,7 +359,6 @@ def create_plots(num_qubits, results=None, angles=None, fake=False):
 
         param_s,zv_s = ev["standardZNE"]
         popt = param_s[0]
-        pcov = param_s[1]
         zv = zv_s.nominal_value
         zu = zv_s.std_dev
 

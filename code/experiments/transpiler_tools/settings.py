@@ -1,4 +1,4 @@
-
+import argparse
 import sys, re
 
 from qiskit_aer import AerSimulator
@@ -7,18 +7,19 @@ from qiskit_ibm_runtime import QiskitRuntimeService
 from qiskit_ibm_runtime.ibm_backend import IBMBackend
 
 def parse_bool( val ):
-    if(val == "True"):
+    if val == "True":
         val = True
-    elif(val == "False"):
+    elif val == "False":
         val = False
     else:
-        print("True/False value not given!")
-        sys.exit()
+        raise argparse.ArgumentTypeError("Boolean value expected.")
+        # print("True/False value not given!")
+        # sys.exit()
     return val
 
 def check_pull( line, string ):
     val = None
-    if(string in line):
+    if string in line:
         val = re.sub(r"[\n\t\s]*", "", line[line.find("=")+1:])
     return val
 
@@ -29,7 +30,7 @@ fakeBackends = {
     "FakeBrisbane" : FakeBrisbane()  
 }
 
-class EMSettings( ):
+class EMSettings():
     """
     Settings for Error Mitigation
     
@@ -109,41 +110,31 @@ class EMSettings( ):
         self.default()
         for key, value in dictionary.items():
             key = key.lower()
-            
-            if( key == "file" ):
-                self.from_file( value )
-                break
-            
-            if( key == "debug" ):
-                self.default( )
-                break
-            
-            if( key == "trex" ):
-                self.trex = value
-            
-            if( key == "twirl" ):
-                self.twirl = value
-            
-            if( key == "base_ol" ):
-                self.base_ol = value
-            
-            if( key == "dd" ):
-                self.dd = value
-            
-            if( key == "zne" ):
-                self.zne = value
-                
-            if( key == "ncirc" ):
-                self.ncirc = value
-                
-            if( key == "backend" ):
-                self.backend = value
-                
-            if( key == "cx_layers" ):
-                self.cx_layers = value
-            
-            if( key == "num_shots" ):
-                self.num_shots = value
+            match key:
+                case "file":
+                    self.from_file(value)
+                    break
+                case "debug":
+                    self.default()
+                    break
+                case "trex":
+                    self.trex = value
+                case "twirl":
+                    self.twirl = value
+                case "base_ol":
+                    self.base_ol = value
+                case "dd":
+                    self.dd = value
+                case "zne":
+                    self.zne = value
+                case "ncirc":
+                    self.ncirc = value
+                case "backend":
+                    self.backend = value
+                case "cx_layers":
+                    self.cx_layers = value
+                case "num_shots":
+                    self.num_shots = value
             
     def from_file( self, file ):
         params = dict()
@@ -151,25 +142,25 @@ class EMSettings( ):
             for lineNo, line in enumerate(f):
                 for key in self.keys:
                     tmp = check_pull( line, key )
-                    if(tmp != None):
+                    if tmp != None:
                         params[key] = tmp
                         
         self.from_dict( params )
     
     def self_consistency( self ):
         
-        if( self.zne ):
-            if( self.cx_layers == None ):
+        if self.zne :
+            if self.cx_layers == None :
                 self.cx_layers = [1,3,5]
         else:
-            if( self.cx_layers == None ):
-                self.cx_layers == [1]
+            if self.cx_layers == None :
+                self.cx_layers = [1]
         
-        if( (self.trex or self.twirl) and self.ncirc == 1 ):
+        if (self.trex or self.twirl) and self.ncirc == 1 :
             sys.exit("Manual TREX or CX Twirls must have more than one sampled circuit")
         
         if(type(self.backend)!=IBMBackend or "Fake" in self.backend):       
-            if("ibm" in self.backend):
+            if "ibm" in self.backend:
                 #APITOKEN = ''
                 
                 #QiskitRuntimeService.save_account(channel='ibm_quantum', token=APITOKEN, overwrite = True)
@@ -179,7 +170,7 @@ class EMSettings( ):
                 )
                 self.backend = service.backend( self.backend )
             else:
-                if( "Fake" in self.backend ):
+                if "Fake" in self.backend:
                     self.backend = fakeBackends[self.backend]
                     self.backend = AerSimulator.from_backend( self.backend )
                 else:

@@ -1,7 +1,5 @@
 import numpy as np
-
 from qiskit import QuantumCircuit
-from qiskit.quantum_info import Statevector
 
 def eps1(time,tau):
     if time < tau:
@@ -78,9 +76,9 @@ def braiding_circuit(N,tau):
     for n in range(2*N):
         time = (n+1/2)*Delta_t
         circ.rz(2*Delta_t*eps3(time=time,tau=tau), 1)
-        circ.append(rxy(2*Delta_t*eps1(time=time,tau=tau)), [0,1])
+        circ.append(rxy(2 * Delta_t * eps1(time=time, tau=tau)), [0,1])
     # add circuit for times from 2tau to 4tau
-    for n in range(2*N):
+    for n in range(2 * N):
         time = (n+1/2+2*N)*Delta_t
         circ.append(ryy(2*Delta_t*eps2(time=time,tau=tau)), [0,1])
         circ.append(rxy(2*Delta_t*eps1(time=time,tau=tau)), [0,1])

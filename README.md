@@ -14,10 +14,11 @@ This repository provides code and data for "Gate-based Majorana braiding: Quantu
 
 Clone the repository and run the setup script for your operating system from the repository root:
 
-| OS          | Command                 |
-|-------------|-------------------------|
-| Linux/macOS | `bash env-setup.sh`     |
-| Windows     | `env-setup-windows.bat` |
+| OS        | Command                   |
+|-----------|---------------------------|
+| Linux | `bash env-setup.sh`       |
+| macOS | `bash env-setup-macos.sh` |
+| Windows   | `env-setup-windows.bat`   |
 
 On Windows, run the script from an Anaconda/Miniconda/Miniforge Prompt so that `conda` is available.
 

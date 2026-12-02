@@ -14,7 +14,7 @@ from qiskit.transpiler.passes import ALAPScheduleAnalysis, PadDynamicalDecouplin
 from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
 
 
-"""########################### Transpiler ##################################"""
+########################### Transpiler ##################################
 def generate_pauli_twirling_sets( two_qubit_gate ):
     """Generate the Pauli twirling sets for a given 2Q gate
     
@@ -72,8 +72,7 @@ def generate_pauli_twirling_sets( two_qubit_gate ):
     return twirling_sets
 
 class PauliTwirling( TransformationPass ):
-    """Pauli twirl an input circuit.
-    """
+    #Pauli twirl an input circuit.
     def __init__(self, twirling_gate, seed=None, zne_level=1):
         """
         Parameters:
@@ -204,7 +203,6 @@ def generate_transpiler( settings, initial_layout = None ):
 
     return pass_manager
 
-#########################################################################
 ######################### Twirl, TREX, transpile ########################
 def generate_x( N ):
     flip = ["I","X"]
@@ -390,9 +388,6 @@ class EMTranspiler( ):
             trans_circs = transpiler.run( circs )
             
             # force all the circuits to run on the same physical qubits
-            # ??? What should we do with that TODO?
-            # TODO: Make this cleaner, look for a solution rather than exiting with error
-            
             layout0 = get_transpiled_layout( trans_circs[0] )
             for circ_i, circ in enumerate( trans_circs ):
                 if get_transpiled_layout( circ ) != layout0 :

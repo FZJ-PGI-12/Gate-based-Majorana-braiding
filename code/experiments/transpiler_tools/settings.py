@@ -13,8 +13,6 @@ def parse_bool( val ):
         val = False
     else:
         raise argparse.ArgumentTypeError("Boolean value expected.")
-        # print("True/False value not given!")
-        # sys.exit()
     return val
 
 def check_pull( line, string ):
@@ -161,10 +159,6 @@ class EMSettings():
         
         if(type(self.backend)!=IBMBackend or "Fake" in self.backend):       
             if "ibm" in self.backend:
-                #APITOKEN = ''
-                
-                #QiskitRuntimeService.save_account(channel='ibm_quantum', token=APITOKEN, overwrite = True)
-                
                 service = QiskitRuntimeService(
                     channel="ibm_quantum",
                 )

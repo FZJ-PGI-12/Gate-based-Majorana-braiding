@@ -55,13 +55,15 @@ root/
 │   ├── experiments/
 |   |   └── transpiler_tools/
 │   └── numerics/
-└── data/
+├── data/
+└── plots/
 ```
 
 - `code/circuits/`: code to generate the native Trotterized time-evolution circuits.
 - `code/experiments/`: code to submit jobs and evaluate experimental output data from real and fake backends. The subfolder `transpiler_tools/` contains additional settings and methods for error mitigation.
 - `code/numerics/`: code to generate and evaluate numerical data for the minimum gate fidelity as a function of $N$ and $\tau$.
 - `data/`: full input and output data of our 3-qubit and 4-qubit experiments on `ibm_fez`, and the numerical data for the minimum gate fidelity as a function of $N$ and $\tau$.
+- `plots/`: empty directory to store generated figures.
 
 ### Reproduction of paper figures
 
@@ -76,7 +78,7 @@ The script wraps functions from `./code/experiments/evaluate_experiment.py` and 
 
 ### Generate new data
 
-The following scripts reproduce the data automatically.
+The following scripts produce data automatically.
 
 #### Numerical data
 

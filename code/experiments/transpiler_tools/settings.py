@@ -12,7 +12,8 @@ def parse_bool( val ):
     elif val == "False":
         val = False
     else:
-        raise argparse.ArgumentTypeError("Boolean value expected.")
+        print("T/rue/False value not given!")
+        sys.exit()
     return val
 
 def check_pull( line, string ):
@@ -108,31 +109,41 @@ class EMSettings():
         self.default()
         for key, value in dictionary.items():
             key = key.lower()
-            match key:
-                case "file":
-                    self.from_file(value)
-                    break
-                case "debug":
-                    self.default()
-                    break
-                case "trex":
-                    self.trex = value
-                case "twirl":
-                    self.twirl = value
-                case "base_ol":
-                    self.base_ol = value
-                case "dd":
-                    self.dd = value
-                case "zne":
-                    self.zne = value
-                case "ncirc":
-                    self.ncirc = value
-                case "backend":
-                    self.backend = value
-                case "cx_layers":
-                    self.cx_layers = value
-                case "num_shots":
-                    self.num_shots = value
+
+            if key == "file":
+                self.from_file(value)
+                break
+
+            if key == "debug":
+                self.default()
+                break
+
+            if key == "trex":
+                self.trex = value
+
+            if key == "twirl":
+                self.twirl = value
+
+            if key == "base_ol":
+                self.base_ol = value
+
+            if key == "dd":
+                self.dd = value
+
+            if key == "zne":
+                self.zne = value
+
+            if key == "ncirc":
+                self.ncirc = value
+
+            if key == "backend":
+                self.backend = value
+
+            if key == "cx_layers":
+                self.cx_layers = value
+
+            if key == "num_shots":
+                self.num_shots = value
             
     def from_file( self, file ):
         params = dict()

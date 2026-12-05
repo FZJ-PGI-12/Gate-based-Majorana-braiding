@@ -82,27 +82,27 @@ The following scripts produce data automatically.
 
 #### Numerical data
 
-Go to `root/code/numerics/`. The script `generate_fidelity_matrix.py` is preconfigured to produce numerical data for the minimum gate fidelity at medium resolution, for $N = 1, \dots, 7$ and $\tau \in [0, 7]$. Open a terminal and run:
+The script `code/numerics/generate_fidelity_matrix.py` is preconfigured to produce numerical data for the minimum gate fidelity at medium resolution, for $N = 1, \dots, 7$ and $\tau \in [0, 7]$. Open a terminal in `root/` and run:
 
 ```bash
 conda activate gate-based-majorana-braiding
-python generate_fidelity_matrix.py
+python -m code.numerics.generate_fidelity_matrix.py
 ```
 
 The data are exported to `root/data/fidelity_matrix_data.json` and automatically evaluated in `root/plots/fidelity_matrix.pdf`.
 
 #### Experimental data
 
-Go to `root/code/experiments`. The script `submit.py` is preconfigured to run a fake experiment locally on `FakeFez()`, which produces data analogous to our 4-qubit experiment. Open a terminal and run:
+The script `code/experiments/submit.py` is preconfigured to run a fake experiment locally on `FakeFez()`, which produces data analogous to our 4-qubit experiment. Open a terminal in `root/` and run:
 
 ```bash
 conda activate gate-based-majorana-braiding
-python submit.py
+python -m  code.experiments.submit.py
 ```
 
 The data are exported to `root/data/fake_job_results.json`. They are automatically evaluated, and the figures are saved in `root/plots/`. These include the scan of the minimum gate fidelity and all corresponding zero-noise extrapolations.
 
 ##### Running on real hardware
 
-To run real experiments on `ibm_fez` via the IBM Quantum Platform, set `FakeRun = False` in the configuration of `submit.py`. The jobs are submitted through your IBM Quantum account, which you must set up beforehand (see [IBM Quantum account](#ibm-quantum-account-optional)).
+To run real experiments on `ibm_fez` via the IBM Quantum Platform, set `FakeRun = False` in the configuration of `submit.py`. The jobs are submitted through your IBM Quantum account, which you must set up beforehand.
 In this mode, only the job IDs are exported to `root/data/`. Once the jobs have finished on the cloud, you need to load and evaluate the results separately.

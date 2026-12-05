@@ -86,7 +86,7 @@ The script `code/numerics/generate_fidelity_matrix.py` is preconfigured to produ
 
 ```bash
 conda activate gate-based-majorana-braiding
-python -m code.numerics.generate_fidelity_matrix.py
+python -m code.numerics.generate_fidelity_matrix
 ```
 
 The data are exported to `root/data/fidelity_matrix_data.json` and automatically evaluated in `root/plots/fidelity_matrix.pdf`.
@@ -97,7 +97,7 @@ The script `code/experiments/submit.py` is preconfigured to run a fake experimen
 
 ```bash
 conda activate gate-based-majorana-braiding
-python -m  code.experiments.submit.py
+python -m  code.experiments.submit
 ```
 
 The data are exported to `root/data/fake_job_results.json`. They are automatically evaluated, and the figures are saved in `root/plots/`. These include the scan of the minimum gate fidelity and all corresponding zero-noise extrapolations.

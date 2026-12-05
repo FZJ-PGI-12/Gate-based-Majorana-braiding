@@ -24,8 +24,8 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "../../data")
 CIRC_DIR = os.path.join(BASE_DIR, "../circuits")
 
-from transpiler_tools.settings import EMSettings
-from transpiler_tools.custom_transpile import PauliTwirling
+from code.experiments.transpiler_tools.settings import EMSettings
+from code.experiments.transpiler_tools.custom_transpile import PauliTwirling
 
 ###############################################################################
 #############################    CONFIGURATION    #############################
@@ -63,7 +63,7 @@ print(" > [1/2] generate circuits")
 
 # Conditional imports
 if FakeRun:
-    import evaluate_experiment as eval
+    from code.experiments import evaluate_experiment as eval
     from qiskit_aer import AerSimulator
     from qiskit_ibm_runtime.fake_provider import FakeFez
     settings.backend = FakeFez()

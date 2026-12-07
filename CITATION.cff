@@ -1,0 +1,61 @@
+cff-version: 1.0.0
+title: "Gate-based Majorana braiding: Quantum simulation and top-transmon proposal"
+message: "If you use this code, please cite the associated paper."
+type: software
+authors:
+  - family-names: Schmitz
+    given-names: Stefan
+    orcid: "https://orcid.org/0009-0000-3560-0856"
+    email: stef.schmitz@fz-juelich.de
+    affiliation: "Institute for Quantum Computing Analytics (PGI-12), Forschungszentrum Jülich, 52425 Jülich, Germany; Institute for Theoretical Physics, University of Cologne, 50937 Cologne, Germany"
+  - family-names: Lively
+    given-names: Kevin
+    orcid: "https://orcid.org/0000-0003-2098-1494"
+    affiliation: "Institute of Software Technology, German Aerospace Center (DLR), 51147 Cologne, Germany"
+  - family-names: Drieb-Schön
+    given-names: Maike
+    orcid: "https://orcid.org/0009-0000-6849-3145"
+    affiliation: "Institute for Theoretical Physics, University of Innsbruck, 6020 Innsbruck, Austria"
+  - family-names: Bode
+    given-names: Tim
+    orcid: "https://orcid.org/0000-0001-8280-3891"
+    affiliation: "Institute for Quantum Computing Analytics (PGI-12), Forschungszentrum Jülich, 52425 Jülich, Germany"
+  - family-names: Fauseweh
+    given-names: Benedikt
+    orcid: "https://orcid.org/0000-0002-4861-7101"
+    affiliation: "Institute of Software Technology, German Aerospace Center (DLR), 51147 Cologne, Germany; Department of Physics, TU Dortmund University, 44227 Dortmund, Germany"
+  - family-names: Bagrets
+    given-names: Dmitry
+    orcid: "https://orcid.org/0000-0002-3985-4834"
+    email: d.bagrets@fz-juelich.de
+    affiliation: "Institute for Quantum Computing Analytics (PGI-12), Forschungszentrum Jülich, 52425 Jülich, Germany; Institute for Theoretical Physics, University of Cologne, 50937 Cologne, Germany"
+license: MIT
+repository-code: "https://github.com/FZJ-PGI-12/Gate-based-Majorana-braiding.git"
+preferred-citation:
+  type: article
+  title: "Gate-based Majorana braiding: Quantum simulation and top-transmon proposal"
+  authors:
+    - family-names: Schmitz
+      given-names: Stefan
+      orcid: "https://orcid.org/0009-0000-3560-0856"
+    - family-names: Lively
+      given-names: Kevin
+      orcid: "https://orcid.org/0000-0003-2098-1494"
+    - family-names: Drieb-Schön
+      given-names: Maike
+      orcid: "https://orcid.org/0009-0000-6849-3145"
+    - family-names: Bode
+      given-names: Tim
+      orcid: "https://orcid.org/0000-0001-8280-3891"
+    - family-names: Fauseweh
+      given-names: Benedikt
+      orcid: "https://orcid.org/0000-0002-4861-7101"
+    - family-names: Bagrets
+      given-names: Dmitry
+      orcid: "https://orcid.org/0000-0002-3985-4834"
+  journal: "arXiv preprint"
+  year: 2026
+  month: 12
+  doi: "10.48550/arXiv.2612.07481"
+  url: "https://arxiv.org/abs/2612.07481"
+  notes: "arXiv:2612.07481 [quant-ph]"

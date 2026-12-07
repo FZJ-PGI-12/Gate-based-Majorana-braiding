@@ -5,8 +5,16 @@
 </p>
 
 <p align="center">
-  Code and data accompanying the paper by
-  S. Schmitz, K. Lively, M. Drieb-Schön, T. Bode, B. Fauseweh and D. Bagrets.
+  <a href="https://orcid.org/0009-0000-3560-0856">Stefan Schmitz</a>,
+  <a href="https://orcid.org/0000-0003-2098-1494">Kevin Lively</a>,
+  <a href="https://orcid.org/0009-0000-6849-3145">Maike Drieb-Schön</a>,
+  <a href="https://orcid.org/0000-0001-8280-3891">Tim Bode</a>,
+  <a href="https://orcid.org/0000-0002-4861-7101">Benedikt Fauseweh</a>,
+  <a href="https://orcid.org/0000-0002-3985-4834">Dmitry Bagrets</a>
+</p>
+
+<p align="center">
+  Code and data accompanying the paper.
 </p>
 
 ---

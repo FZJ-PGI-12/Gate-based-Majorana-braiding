@@ -5,13 +5,14 @@
 </p>
 
 <p align="center">
-  <a href="https://orcid.org/0009-0000-3560-0856">Stefan Schmitz</a>,
-  <a href="https://orcid.org/0000-0003-2098-1494">Kevin Lively</a>,
-  <a href="https://orcid.org/0009-0000-6849-3145">Maike Drieb-Schön</a>,
-  <a href="https://orcid.org/0000-0001-8280-3891">Tim Bode</a>,
-  <a href="https://orcid.org/0000-0002-4861-7101">Benedikt Fauseweh</a>,
-  <a href="https://orcid.org/0000-0002-3985-4834">Dmitry Bagrets</a>
+  Stefan Schmitz <a href="https://orcid.org/0009-0000-3560-0856"><img alt="ORCID iD" src="https://info.orcid.org/wp-content/uploads/2019/11/orcid_16x16.png" width="16" height="16" /></a>,
+  Kevin Lively <a href="https://orcid.org/0000-0003-2098-1494"><img alt="ORCID iD" src="https://info.orcid.org/wp-content/uploads/2019/11/orcid_16x16.png" width="16" height="16" /></a>,
+  Maike Drieb-Schön <a href="https://orcid.org/0009-0000-6849-3145"><img alt="ORCID iD" src="https://info.orcid.org/wp-content/uploads/2019/11/orcid_16x16.png" width="16" height="16" /></a>,
+  Tim Bode <a href="https://orcid.org/0000-0001-8280-3891"><img alt="ORCID iD" src="https://info.orcid.org/wp-content/uploads/2019/11/orcid_16x16.png" width="16" height="16" /></a>,
+  Benedikt Fauseweh <a href="https://orcid.org/0000-0002-4861-7101"><img alt="ORCID iD" src="https://info.orcid.org/wp-content/uploads/2019/11/orcid_16x16.png" width="16" height="16" /></a>,
+  Dmitry Bagrets <a href="https://orcid.org/0000-0002-3985-4834"><img alt="ORCID iD" src="https://info.orcid.org/wp-content/uploads/2019/11/orcid_16x16.png" width="16" height="16" /></a>
 </p>
+
 
 <p align="center">
   Code and data accompanying the paper.

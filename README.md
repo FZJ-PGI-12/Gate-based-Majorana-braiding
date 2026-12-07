@@ -1,6 +1,15 @@
-# Gate-based-Majorana-braiding
+<h1 align="center">Gate-based Majorana braiding: Quantum simulation and top-transmon proposal</h1>
 
-This repository provides code and data for "Gate-based Majorana braiding: Quantum simulation and top-transmon proposal".
+<p align="center">
+  <a href="https://arxiv.org/abs/2612.07481"><img src="https://img.shields.io/badge/arXiv-2612.07481-b31b1b.svg" alt="arXiv"></a>
+</p>
+
+<p align="center">
+  Code and data accompanying the paper by
+  S. Schmitz, K. Lively, M. Drieb-Schön, T. Bode, B. Fauseweh and D. Bagrets.
+</p>
+
+---
 
 
 ## Setting up the environment
@@ -106,6 +115,10 @@ The data are exported to `root/data/fake_job_results.json`. They are automatical
 
 To run real experiments on `ibm_fez` via the IBM Quantum Platform, set `FakeRun = False` in the configuration of `submit.py`. The jobs are submitted through your IBM Quantum account, which you must set up beforehand.
 In this mode, only the job IDs are exported to `root/data/`. Once the jobs have finished on the cloud, you need to load and evaluate the results separately.
+
+## Citation
+
+If you use this code or data, please cite the [associated paper](https://arxiv.org/abs/2612.07481).
 
 ## License
 

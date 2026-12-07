@@ -106,3 +106,7 @@ The data are exported to `root/data/fake_job_results.json`. They are automatical
 
 To run real experiments on `ibm_fez` via the IBM Quantum Platform, set `FakeRun = False` in the configuration of `submit.py`. The jobs are submitted through your IBM Quantum account, which you must set up beforehand.
 In this mode, only the job IDs are exported to `root/data/`. Once the jobs have finished on the cloud, you need to load and evaluate the results separately.
+
+## License
+
+Code: MIT (see `LICENSE`); Data and Figures: CC-BY 4.0
